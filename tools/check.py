@@ -27,6 +27,7 @@ for c in next(b for b in h['books'] if b['id']=='bukhari')['chapters']:
         f=n+([0]+[s for x,s in k['shift'] if n>=x])[-1];assert 1<=f<=7563 and f not in used,(n,f,used.get(f));used[f]=n
 assert len(used)>7500
 for b in h['books']:assert set(a['books']['files'].get(b['id'],{}))<={str(c[0]) for c in b['chapters']}
+assert len(J('tadabbur.json'))==604
 c=J('creed.json');assert len(c['tahawiyya'])==106 and len(c['tawhid'])==67
 books=J('books.json');assert len({x[1] for x in books})==len(books)
 src=''.join(p.read_text(encoding='utf8') for p in [R/'index.html',*(R/'assets/js').glob('*.js')])

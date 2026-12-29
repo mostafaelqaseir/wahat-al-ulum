@@ -74,7 +74,7 @@ export function speaker(btn,text){
 /* مشغّل واحد عائم */
 export const player={a:null,list:[],i:0,on:null,
  load(list,i,on){this.list=list;this.on=on;this.a??=this.make();this.go(i)},
- make(){const a=new Audio();a.preload='auto';a.onended=()=>this.i<this.list.length-1?this.go(this.i+1):this.stop();a.onplay=a.onpause=()=>this.draw();a.ontimeupdate=a.onloadedmetadata=()=>this.time();a.onwaiting=()=>this.busy(true);a.onplaying=()=>this.busy(false);a.onerror=()=>{const t=this.list[this.i];if(!t)return;if(t.fail){this.stop();return t.fail()}toast('تعذّر تشغيل التسجيل. تأكد من الاتصال.');this.draw()};return a},
+ make(){const a=new Audio();a.preload='auto';a.onended=()=>this.i<this.list.length-1?this.go(this.i+1):this.stop();a.onplay=a.onpause=()=>this.draw();a.ontimeupdate=a.onloadedmetadata=()=>this.time();a.onwaiting=()=>this.busy(true);a.onplaying=()=>this.busy(false);a.onerror=()=>{const t=this.list[this.i];if(!t)return;if(t.fail){this.stop();return t.fail()}toast('تعذّر تشغيل التسجيل. تأكد من الاتصال.');a.pause();this.draw();this.busy(false)};return a},
  busy(on){$('#player')?.classList.toggle('busy',on)},
  time(){const r=$('#player input'),a=this.a;if(!r||!isFinite(a.duration))return;const f=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,p=n=>String(n).padStart(2,'0');return (h?h+':'+p(m):m)+':'+p(s%60)};if(!r.matches(':active')){r.max=a.duration;r.value=a.currentTime;r.style.setProperty('--p',a.currentTime/a.duration*100+'%')}$('#player [data-a]').textContent=f(a.currentTime);$('#player [data-b]').textContent=f(a.duration)},
  go(i){if(!this.list[i])return;VoiceKit.stop();this.i=i;const t=this.list[i];this.a.src=t.url;this.a.play().catch(()=>{});this.on?.(t,i);this.draw();this.busy(true);
