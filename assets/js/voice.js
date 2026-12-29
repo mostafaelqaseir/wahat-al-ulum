@@ -13,38 +13,81 @@ function clean(t){
   .replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,'')      // رموز اتجاه غير مرئية كانت تقطع الكلمات
   .replace(/[\u06d6-\u06ed۞۩]/g,'').replace(/\u0640/g,'')
   .replace(/\u0671/g,'ا').replace(/ﷺ/g,'صلى الله عليه وسلم').replace(/\bح\b(?=\s+و?حدث)/g,'،')
-  .replace(/["«»“”{}\[\]()*_]/g,' ').replace(/\s-\s/g,'، ').replace(/\s*([،؛:.!؟])[\s،؛:.!؟]*/g,'$1 ').replace(/\s+/g,' ').trim()
+  .replace(/["«»“”{}\[\]()*_﴿﴾]/g,' ').replace(/\s-\s/g,'، ').replace(/\s*([،؛:.!؟])[\s،؛:.!؟]*/g,'$1 ').replace(/\s+/g,' ').trim()
 }
-/* تقسيم عند الوقفات الطبيعية فقط، لا في وسط الجملة */
-function phrases(t,max=190){
+/* تقسيم عند الوقفات الطبيعية. split: افصل عند كل نهاية جملة */
+function phrases(t,max=220,split=true){
  const parts=clean(t).match(/[^،؛:.!؟]+[،؛:.!؟]?/g)||[],out=[];let cur='';
  for(let p of parts){p=p.trim();if(!p)continue;
-  if(cur&&(cur.length+p.length>max||/[.!؟]$/.test(cur))){out.push(cur);cur=''}
+  if(cur&&(cur.length+p.length>max||split&&/[.!؟]$/.test(cur))){out.push(cur);cur=''}
   while(p.length>max){let i=p.lastIndexOf(' و',max);if(i<max*.4)i=p.lastIndexOf(' ',max);if(i<1)i=max;out.push((cur?cur+' ':'')+p.slice(0,i));cur='';p=p.slice(i).trim()}
   cur+=(cur?' ':'')+p}
  if(cur)out.push(cur);return out
 }
-let run=0;
-function stop(){run++;synth?.cancel()}
+const speed=()=>+get('voice-speed','1')||1;
+let run=0,playing=[],asking=null;
+function stop(){run++;synth?.cancel();playing.forEach(s=>{s.onended=null;try{s.stop()}catch{}});playing=[];const d=asking;asking=null;d?.close();if(note.dataset.voice){delete note.dataset.voice;note.textContent=''}}
+
+/* الصوت الطبيعي: نموذج «كريم» (Piper) بمحرك نُطق، يعمل داخل الجهاز ولا يرسل النص إلى أحد.
+   التفاصيل والتراخيص في wahat-al-ulum/assets/tts/README.md */
+const TTS=/\/assets\/js\//.test(document.currentScript.src)?new URL('../tts/',document.currentScript.src).href:'/wahat-al-ulum/assets/tts/';
+const ORT='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.mjs';
+const canNatural=!!(window.Worker&&window.WebAssembly&&(window.AudioContext||window.webkitAudioContext));
+const natural=()=>canNatural&&get('voice-mode','kareem')==='kareem';
+let model=null,ctx=null,share=0;
+const busy=t=>{say(t,120000);note.dataset.voice=1};
+function load(){return model??=import(TTS+'src/index.js').then(m=>m.createVoice('kareem',{device:'wasm',ortUrl:ORT,onProgress(p){if(p.totalBytes)share=Math.round(p.loaded/p.totalBytes*100);if(note.dataset.voice)busy(p.stage==='session'?'يُجهَّز الصوت الطبيعي…':get('voice-ready','')?'يُفتح الصوت الطبيعي…':'يُنزَّل الصوت الطبيعي مرة واحدة… '+share.toLocaleString('ar-EG')+'٪')}})).then(v=>{put('voice-ready','1');return v}).catch(e=>{model=null;throw e})}
+function wake(){ // داخل لمسة المستخدم، وإلا منعها آيفون
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+ ctx??=new(window.AudioContext||window.webkitAudioContext)();ctx.resume()}
+async function speakNatural(text,cb,id){
+ try{const list=phrases(text,200);if(!model||!get('voice-ready',''))busy('يُجهَّز الصوت الطبيعي…');
+  const v=await load();let at=0;
+  for(let i=0;i<list.length;i++){
+   if(id!==run)return;const r=await v.synthesize(list[i],{speed:speed()});if(id!==run)return;
+   if(note.dataset.voice){delete note.dataset.voice;say('',1)}
+   const b=ctx.createBuffer(1,r.audio.length,r.sampleRate),s=ctx.createBufferSource();b.copyToChannel(r.audio,0);s.buffer=b;s.connect(ctx.destination);
+   at=Math.max(at,ctx.currentTime+.06);s.start(at);at+=b.duration+(/[.!؟]$/.test(list[i])?.32:/[،؛:]$/.test(list[i])?.12:0);playing.push(s);cb.progress(i,list.length);
+   s.onended=()=>{playing=playing.filter(x=>x!==s);if(id===run&&i===list.length-1)cb.end()};
+   while(id===run&&at-ctx.currentTime>20)await new Promise(r=>setTimeout(r,400))} // نسبق القارئ بعشرين ثانية فقط
+ }catch(e){console.warn('natural voice',e);if(id!==run)return;delete note.dataset.voice;
+  if(playing.length){stop();return cb.fail(e)}
+  say('تعذّر فتح الصوت الطبيعي الآن، فنقرأ بصوت الجهاز.');speakDevice(text,cb,id)}
+}
+function ask(yes,no){ // قبل أول تنزيل فقط
+ const d=asking=document.createElement('dialog');d.className='voiceAsk';d.setAttribute('aria-label','الصوت الطبيعي');
+ d.style.cssText='position:fixed;inset:0;margin:auto;width:min(90vw,380px);height:max-content;border:0;border-radius:24px;padding:22px;background:var(--card,#fff);color:var(--text,#17322c);direction:rtl;text-align:start;font:1rem/1.7 -apple-system,system-ui,"Segoe UI",sans-serif;box-shadow:0 24px 80px #0006';
+ const B='display:block;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:99px;font:inherit;font-weight:700;cursor:pointer;';
+ d.innerHTML='<b style="font-size:1.15rem">قراءة بصوت طبيعي</b><p style="margin:.5rem 0 1rem">يُنزَّل الصوت مرة واحدة (نحو ٤٥ ميجابايت)، ثم يقرأ من جهازك مباشرة. الأفضل على الواي فاي.</p><button data-v="y" style="'+B+'background:#0b6e5d;color:#fff">تنزيل وتشغيل</button><button data-v="n" style="'+B+'background:#7f8f8a2b;color:inherit">صوت الجهاز الآن</button>';
+ d.onclick=e=>{e.stopPropagation();const v=e.target.closest('[data-v]')?.dataset.v;if(v){asking=null;d.close(v)}else if(e.target===d)d.close()};
+ d.addEventListener('close',()=>{d.remove();if(d.returnValue==='y')yes();else no(d.returnValue==='n')});document.body.append(d);d.showModal()
+}
 function speak(text,{end=()=>{},fail=()=>{},progress=()=>{}}={}){
+ stop();const id=run,cb={end,fail,progress};if(!clean(text))return false;
+ if(!natural())return speakDevice(text,cb,id);
+ if(get('voice-ready','')||model){wake();speakNatural(text,cb,id)}
+ else ask(()=>{if(id===run){wake();speakNatural(text,cb,id)}},device=>{if(id!==run)return;if(device)speakDevice(text,cb,id);else end()});
+ return true
+}
+function speakDevice(text,{end,fail,progress},id){
  if(!synth||!window.SpeechSynthesisUtterance){fail('none');return false}
- stop();const id=run,list=phrases(text);if(!list.length)return false;
- const begin=()=>{if(id!==run)return;const v=voice(),keep=[];
-  list.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(v)u.voice=v;u.lang=v?.lang||'ar-SA';u.rate=+get('voice-rate','0.95')||.95;u.pitch=1;
+ const begin=()=>{if(id!==run)return;const v=voice(),keep=[],list=phrases(text,v&&v.localService===false?200:600,false); // قطع أطول، فلا تتكرر الفجوات
+  list.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(v)u.voice=v;u.lang=v?.lang||'ar-SA';u.rate=speed();u.pitch=1;
    u.onstart=()=>id===run&&progress(i,list.length);
    u.onend=()=>{if(id===run&&i===list.length-1)end()};
-   u.onerror=e=>{if(id===run&&!/interrupted|canceled/.test(e.error||'')){stop();fail(e.error)}};keep.push(u);synth.speak(u)}); // كلها في الطابور: لا فجوة بين جملة وأخرى
+   u.onerror=e=>{if(id===run&&!/interrupted|canceled/.test(e.error||'')){stop();fail(e.error)}};keep.push(u);synth.speak(u)});
   speak.keep=keep};
  if(voices().length)setTimeout(begin,60);else{let once=false;const go=()=>{if(!once){once=true;begin()}};synth.addEventListener?.('voiceschanged',go,{once:true});setTimeout(go,900)}
  return true
 }
 function picker(){ // قائمة اختيار الصوت والسرعة
- const box=document.createElement('div'),l=voices(),now=voice();box.className='voicePick';
+ const box=document.createElement('div'),l=voices(),now=voice(),nat=natural();box.className='voicePick';
  const s=document.createElement('select'),r=document.createElement('select');s.setAttribute('aria-label','صوت القراءة');r.setAttribute('aria-label','سرعة القراءة');
- if(!l.length)s.add(new Option('صوت الجهاز الافتراضي',''));
- l.forEach(v=>s.add(new Option(v.name.replace(/Microsoft |Online |\(Natural\)| - Arabic.*/g,'').trim()+' · '+v.lang,v.voiceURI,false,v===now)));
- [['0.8','بطيء'],['0.95','معتاد'],['1.1','سريع']].forEach(([v,t])=>r.add(new Option(t,v,false,get('voice-rate','0.95')===v)));
- s.onchange=()=>put('voice-name',s.value);r.onchange=()=>put('voice-rate',r.value);box.append(s,r);return box
+ if(canNatural)s.add(new Option('صوت طبيعي (كريم)','kareem',false,nat));
+ if(!l.length)s.add(new Option('صوت الجهاز','',false,!nat));
+ l.forEach(v=>s.add(new Option('الجهاز: '+v.name.replace(/Microsoft |Online |\(Natural\)| - Arabic.*/g,'').trim()+' · '+v.lang,v.voiceURI,false,!nat&&v===now)));
+ [['0.85','هادئ'],['1','معتاد'],['1.2','سريع']].forEach(([v,t])=>r.add(new Option(t,v,false,String(speed())===v)));
+ s.onchange=()=>{if(s.value==='kareem')put('voice-mode','kareem');else{put('voice-mode','device');put('voice-name',s.value)}};r.onchange=()=>put('voice-speed',r.value);box.append(s,r);return box
 }
 
 /* ---------- المطابقة المرنة ---------- */

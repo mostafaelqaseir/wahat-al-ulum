@@ -71,3 +71,7 @@ python3 -m http.server 8000
 - التفسير: [Quran.com](https://quran.com) · الإعراب: [Quranpedia](https://quranpedia.net) · التلاوة: [EveryAyah](https://everyayah.com)
 - فهرس الكتب: [المكتبة الشاملة](https://shamela.ws) · خط [Amiri Quran](https://github.com/aliftype/amiri) برخصة OFL
 - تبقى حقوق التسجيلات والطبعات المرتبطة لأصحابها.
+
+## بطاقة المشاركة والصوت الطبيعي
+
+`assets/js/card.js` يرسم الآية أو الحديث صورة للإرسال. `assets/js/voice.js` يقرأ بصوت «كريم» المفتوح أو بصوت الجهاز، وتراخيص المحرك والنموذج في `assets/tts/README.md`. الملفان مشتركان مع مستودعي `quran` و`wahat-al-hadith`، فانسخهما إليهما بعد أي تعديل.
