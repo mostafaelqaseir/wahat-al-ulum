@@ -42,8 +42,9 @@ export const marked=id=>marks().some(m=>m.id===id);
 export function toggleMark(o){const l=marks(),i=l.findIndex(m=>m.id===o.id);i<0?l.unshift({...o,at:Date.now()}):l.splice(i,1);if(put('marks',l))toast(i<0?'حُفظ في محفوظاتك':'أُزيل من محفوظاتك');return i<0}
 
 /* البيانات: كل ملف يُحمّل مرة واحدة عند الحاجة */
+const DATA_VERSION=5; // ارفعه مع رقم DATA في sw.js عند تغيير assets/data
 const store=new Map();
-export function data(f){if(!store.has(f)){const p=fetch('assets/data/'+f).then(r=>{if(!r.ok)throw Error(r.status);return f.endsWith('.txt')?r.text():r.json()});p.catch(()=>store.delete(f));store.set(f,p)}return store.get(f)}
+export function data(f){if(!store.has(f)){const p=fetch('assets/data/'+f+'?v='+DATA_VERSION).then(r=>{if(!r.ok)throw Error(r.status);return f.endsWith('.txt')?r.text():r.json()});p.catch(()=>store.delete(f));store.set(f,p)}return store.get(f)}
 export async function api(u){const r=await fetch(u,AbortSignal.timeout?{signal:AbortSignal.timeout(16000)}:{});if(!r.ok)throw Error(r.status);return r.json()}
 
 /* الحركة: تتوقف مع إعداد الجهاز أو من إعدادات التطبيق */

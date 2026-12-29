@@ -33,4 +33,6 @@ books=J('books.json');assert len({x[1] for x in books})==len(books)
 src=''.join(p.read_text(encoding='utf8') for p in [R/'index.html',*(R/'assets/js').glob('*.js')])
 assert not re.search(r'github\.io/(quran|wahat-al-hadith)',src),'رابط إلى تطبيق آخر'
 for f in re.findall(r"'(assets/[^']+)'",(R/'sw.js').read_text(encoding='utf8')):assert (R/f).exists(),f
+core=(R/'assets/js/core.js').read_text(encoding='utf8');sw=(R/'sw.js').read_text(encoding='utf8')
+assert re.search(r'DATA_VERSION=(\d+)',core)[1]==re.search(r"DATA='data-(\d+)'",sw)[1],'رقما البيانات مختلفان'
 print('سليم · OK:',len(q['ayahs']),'آية،',total,'حديث،',people,'راوٍ،',len(books),'كتاب')
