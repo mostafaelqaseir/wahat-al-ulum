@@ -114,6 +114,7 @@ mark{background:color-mix(in srgb,var(--gold) 28%,transparent);color:inherit;bor
 .hints{margin-top:12px!important}@media(min-width:760px){.hints{justify-content:center}}
 
 /* الحركة والمشاهد ثلاثية الأبعاد */
+.stage .orn{width:min(62%,230px)}[data-still] .stage .orn{width:132px}
 .stage{height:clamp(230px,38vh,340px);position:relative;display:grid;place-items:center;margin:-10px 0 -6px}.stage canvas{position:absolute;inset:0;animation:fade .9s}.stage.live .orn{opacity:0;transform:scale(.8);transition:.6s}
 .hero h1{background:linear-gradient(100deg,var(--accent) 35%,var(--gold) 50%,var(--accent) 65%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s ease-in-out infinite}@keyframes sheen{0%,60%{background-position:100% 0}100%{background-position:-60% 0}}
 .path{transform-style:preserve-3d;animation:rise .7s var(--spring) backwards}.path:nth-child(2){animation-delay:.07s}.path:nth-child(3){animation-delay:.14s}.path:nth-child(4){animation-delay:.21s}@keyframes rise{from{opacity:0;transform:perspective(700px) translateY(34px) rotateX(-22deg)}}
