@@ -1,13 +1,10 @@
 /* الصوت: قراءة عربية أوضح، وبحث صوتي يتحمّل اختلاف النطق.
    Voice kit: clearer Arabic read-aloud and pronunciation-tolerant voice search. */
 (()=>{
-const synth=window.speechSynthesis,Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
 const get=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 
 /* ---------- قراءة النص ---------- */
-const good=[[/natural|neural|online/i,60],[/premium|enhanced|محس/i,50],[/google/i,30],[/hamed|zariyah|shakir|salma|majed|ماجد|maged|tarik/i,20]];
-const voices=()=>(synth?.getVoices()||[]).filter(v=>/^ar([-_]|$)/i.test(v.lang)).map(v=>[v,good.reduce((s,[r,n])=>s+(r.test(v.name)?n:0),/sa$/i.test(v.lang)?8:/eg$/i.test(v.lang)?5:0)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
-const voice=()=>{const l=voices(),n=get('voice-name','');return l.find(v=>v.voiceURI===n)||l[0]};
 function clean(t){
  return String(t).normalize('NFC')
   .replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,'')      // رموز اتجاه غير مرئية كانت تقطع الكلمات
@@ -38,17 +35,16 @@ function levels(){
  function paint(){slider.value=level;value.textContent=level.toLocaleString('ar-EG')+'٪';slider.setAttribute('aria-valuetext',value.textContent)}
  row.className='ttsLevel';row.updateVolume=paint;paint();
  slider.oninput=()=>{level=Number(slider.value);put('ulum-tts-volume',level);if(gain)gain.gain.value=level/100;document.querySelectorAll('.ttsLevel').forEach(x=>x.updateVolume?.())};
- slider.onchange=()=>{slider.oninput();reading?.resume?.()};
+ 
  row.append(title,value,slider);return row
 }
-function stop(){const previous=reading;reading=null;run++;synth?.cancel();playing.forEach(s=>{s.onended=null;try{s.stop()}catch{}});playing=[];const d=asking;asking=null;d?.close();if(note.dataset.voice){delete note.dataset.voice;note.textContent=''}previous?.cancel()}
+function stop(){const previous=reading;reading=null;run++;playing.forEach(s=>{s.onended=null;try{s.stop()}catch{}});playing=[];const d=asking;asking=null;d?.close();if(note.dataset.voice){delete note.dataset.voice;note.textContent=''}previous?.cancel()}
 
 /* الصوت الطبيعي: نموذج «كريم» (Piper) بمحرك نُطق، يعمل داخل الجهاز ولا يرسل النص إلى أحد.
    التفاصيل والتراخيص في wahat-al-ulum/assets/tts/README.md */
 const TTS=/\/assets\/js\//.test(document.currentScript.src)?new URL('../tts/',document.currentScript.src).href:'/wahat-al-ulum/assets/tts/';
 const ORT='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.mjs';
 const canNatural=!!(window.Worker&&window.WebAssembly&&(window.AudioContext||window.webkitAudioContext));
-const natural=()=>canNatural&&get('voice-mode','kareem')==='kareem';
 let model=null,ctx=null,share=0;
 const busy=t=>{say(t,120000);note.dataset.voice=1};
 function load(){return model??=import(TTS+'src/index.js').then(m=>m.createVoice('kareem',{device:'wasm',ortUrl:ORT,onProgress(p){if(p.totalBytes)share=Math.round(p.loaded/p.totalBytes*100);if(note.dataset.voice)busy(p.stage==='session'?'يُجهَّز الصوت الطبيعي…':get('voice-ready','')?'يُفتح الصوت الطبيعي…':'يُنزَّل الصوت الطبيعي مرة واحدة… '+share.toLocaleString('ar-EG')+'٪')}})).then(v=>{put('voice-ready','1');return v}).catch(e=>{model=null;throw e})}
@@ -66,46 +62,28 @@ async function speakNatural(text,cb,id){
    s.onended=()=>{playing=playing.filter(x=>x!==s);if(id===run&&i===list.length-1)cb.end()};
    while(id===run&&at-ctx.currentTime>20)await new Promise(r=>setTimeout(r,400))} // نسبق القارئ بعشرين ثانية فقط
  }catch(e){console.warn('natural voice',e);if(id!==run)return;delete note.dataset.voice;
-  if(playing.length){reading=null;stop();return cb.fail(e)}
-  say('تعذّر فتح الصوت الطبيعي الآن، فنقرأ بصوت الجهاز.');speakDevice(text,cb,id)}
+  note.textContent='';reading=null;stop();cb.fail(e)}
 }
 function ask(yes,no){ // قبل أول تنزيل فقط
  const d=asking=document.createElement('dialog');d.className='voiceAsk';d.setAttribute('aria-label','الصوت الطبيعي');
  d.style.cssText='position:fixed;inset:0;margin:auto;width:min(90vw,380px);height:max-content;border:0;border-radius:24px;padding:22px;background:var(--card,#fff);color:var(--text,#17322c);direction:rtl;text-align:start;font:1rem/1.7 -apple-system,system-ui,"Segoe UI",sans-serif;box-shadow:0 24px 80px #0006';
  const B='display:block;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:99px;font:inherit;font-weight:700;cursor:pointer;';
- d.innerHTML='<b style="font-size:1.15rem">قراءة بصوت طبيعي</b><p style="margin:.5rem 0 1rem">يُنزَّل الصوت مرة واحدة (نحو ٤٥ ميجابايت)، ثم يقرأ من جهازك مباشرة. الأفضل على الواي فاي.</p><button data-v="y" style="'+B+'background:#0b6e5d;color:#fff">تنزيل وتشغيل</button><button data-v="n" style="'+B+'background:#7f8f8a2b;color:inherit">صوت الجهاز الآن</button>';
+ d.innerHTML='<b style="font-size:1.15rem">قراءة بصوت طبيعي</b><p style="margin:.5rem 0 1rem">يُنزَّل الصوت مرة واحدة (نحو ٤٥ ميجابايت)، ثم يقرأ من جهازك مباشرة. الأفضل على الواي فاي.</p><button data-v="y" style="'+B+'background:#0b6e5d;color:#fff">تنزيل وتشغيل</button><button data-v="n" style="'+B+'background:#7f8f8a2b;color:inherit">ليس الآن</button>';
  d.onclick=e=>{e.stopPropagation();const v=e.target.closest('[data-v]')?.dataset.v;if(v){asking=null;d.close(v)}else if(e.target===d)d.close()};
- d.addEventListener('close',()=>{d.remove();if(d.returnValue==='y')yes();else no(d.returnValue==='n')});document.body.append(d);d.showModal()
+ d.addEventListener('close',()=>{d.remove();if(d.returnValue==='y')yes();else no()});document.body.append(d);d.showModal()
 }
 function speak(text,{end=()=>{},fail=()=>{},progress=()=>{},cancel=()=>{}}={}){
  stop();if(!clean(text))return false;
  const id=run,cb={end(){reading=null;end()},fail(e){reading=null;fail(e)},progress};reading={cancel};
- if(!natural())return speakDevice(text,cb,id);
+ if(!canNatural){cb.fail('none');return false}
  if(get('voice-ready','')||model){wake();speakNatural(text,cb,id)}
- else ask(()=>{if(id===run){wake();speakNatural(text,cb,id)}},device=>{if(id!==run)return;if(device)speakDevice(text,cb,id);else cb.end()});
+ else ask(()=>{if(id===run){wake();speakNatural(text,cb,id)}},()=>{if(id===run)cb.end()});
  return true
 }
-function speakDevice(text,{end,fail,progress},id){
- if(!synth||!window.SpeechSynthesisUtterance){fail('none');return false}
- let position=0;
- const begin=()=>{if(id!==run)return;const v=voice(),keep=[],list=phrases(text,v&&v.localService===false?200:600,false); // قطع أطول، فلا تتكرر الفجوات
-  if(reading)reading.resume=()=>{synth.cancel();run++;const now=run;setTimeout(()=>{if(now===run)speakDevice(list.slice(position).join(' '),{end,fail,progress},now)},60)};
-  list.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(v)u.voice=v;u.lang=v?.lang||'ar-SA';u.rate=speed();u.pitch=1;u.volume=level/100;
-   u.onstart=()=>{if(id===run){position=i;progress(i,list.length)}};
-   u.onend=()=>{if(id===run&&i===list.length-1)end()};
-   u.onerror=e=>{if(id===run&&!/interrupted|canceled/.test(e.error||'')){reading=null;stop();fail(e.error)}};keep.push(u);synth.speak(u)});
-  speak.keep=keep};
- if(voices().length)setTimeout(begin,60);else{let once=false;const go=()=>{if(!once){once=true;begin()}};synth.addEventListener?.('voiceschanged',go,{once:true});setTimeout(go,900)}
- return true
-}
-function picker(){ // قائمة اختيار الصوت والسرعة
- const box=document.createElement('div'),l=voices(),now=voice(),nat=natural();box.className='voicePick';
- const s=document.createElement('select'),r=document.createElement('select');s.setAttribute('aria-label','صوت القراءة');r.setAttribute('aria-label','سرعة القراءة');
- if(canNatural)s.add(new Option('صوت طبيعي (كريم)','kareem',false,nat));
- if(!l.length)s.add(new Option('صوت الجهاز','',false,!nat));
- l.forEach(v=>s.add(new Option('الجهاز: '+v.name.replace(/Microsoft |Online |\(Natural\)| - Arabic.*/g,'').trim()+' · '+v.lang,v.voiceURI,false,!nat&&v===now)));
- [['0.85','هادئ'],['1','معتاد'],['1.2','سريع']].forEach(([v,t])=>r.add(new Option(t,v,false,String(speed())===v)));
- s.onchange=()=>{if(s.value==='kareem')put('voice-mode','kareem');else{put('voice-mode','device');put('voice-name',s.value)}};r.onchange=()=>put('voice-speed',r.value);box.append(s,r,levels());return box
+function picker(){ // السرعة والمستوى. الصوت واحد: كريم
+ const box=document.createElement('div'),r=document.createElement('select');box.className='voicePick';r.setAttribute('aria-label','سرعة القراءة');
+ [['0.85','السرعة: هادئة'],['1','السرعة: معتادة'],['1.2','السرعة: سريعة']].forEach(([v,t])=>r.add(new Option(t,v,false,String(speed())===v)));
+ r.onchange=()=>put('voice-speed',r.value);box.append(r,levels());return box
 }
 
 /* ---------- المطابقة المرنة ---------- */
@@ -165,6 +143,5 @@ function attachAll(ids,options=()=>({})){
 }
 addEventListener('pagehide',()=>{stop();if(active)finish(active,true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)finish(active,true)});
-synth?.getVoices();
-window.VoiceKit={speak,stop,picker,voices,phrases,fuzzy,norm,listen,attachAll,say,MIC};
+window.VoiceKit={speak,stop,picker,phrases,fuzzy,norm,listen,attachAll,say,MIC};
 })();
