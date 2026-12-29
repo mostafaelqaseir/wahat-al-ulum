@@ -19,6 +19,14 @@ for b in h['books']:
         for r in rows:
             assert r[1].strip() and r[0] not in seen and all(0<=i<people for i in r[2]);seen.add(r[0]);n+=1
     assert n==b['count']==len((D/f"search/{b['id']}.txt").read_text(encoding='utf8').splitlines());total+=n
+a=J('audio.json');k=a['bukhari'];used={}
+for c in next(b for b in h['books'] if b['id']=='bukhari')['chapters']:
+    for r in J(f"hadith/bukhari/{c[0]}.json"):
+        n=r[0]
+        if n!=int(n) or n>k['max'] or n in k['skip']:continue
+        f=n+([0]+[s for x,s in k['shift'] if n>=x])[-1];assert 1<=f<=7563 and f not in used,(n,f,used.get(f));used[f]=n
+assert len(used)>7500
+for b in h['books']:assert set(a['books']['files'].get(b['id'],{}))<={str(c[0]) for c in b['chapters']}
 c=J('creed.json');assert len(c['tahawiyya'])==106 and len(c['tawhid'])==67
 books=J('books.json');assert len({x[1] for x in books})==len(books)
 src=''.join(p.read_text(encoding='utf8') for p in [R/'index.html',*(R/'assets/js').glob('*.js')])
