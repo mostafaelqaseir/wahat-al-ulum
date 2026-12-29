@@ -8,7 +8,7 @@ const READER='قراءة مسجلة · Internet Archive';
 const track=(b,n,fail)=>({url:recording(b,n),title:title(b,n),sub:READER,b,n,fail});
 const follow=t=>{$$('.card.on').forEach(e=>e.classList.remove('on'));$$('[data-c=say]').forEach(e=>{if(e.dataset.rec)e.innerHTML=icon('play',18)+' استماع'});if(!t?.n)return;const e=$(`[data-h="${t.b}:${t.n}"]`);if(!e)return;e.classList.add('on');const s=$('[data-c=say]',e);if(s)s.innerHTML=icon('pause',18)+' إيقاف'};
 const span=s=>{const h=Math.floor(s/3600),m=Math.max(1,Math.round(s%3600/60));return(h?count(h,'ساعة','ساعتان','ساعات','ساعة'):'')+(h&&m?' و':'')+(m?count(m,'دقيقة','دقيقتان','دقائق','دقيقة'):'')};
-export function sayHadith(x,b,h){const n=h[0];if(!recording(b,n))return speaker(x,h[1]);const t=player.list[player.i];if(t&&t.b===b&&t.n===n)return player.stop();player.load([track(b,n,()=>{toast('تعذّر التسجيل، فنقرؤه قراءة آلية');if(x.isConnected)speaker(x,h[1])})],0,follow)}
+export function sayHadith(x,b,h){const n=h[0];if(x.dataset.on||!recording(b,n))return speaker(x,h[1]);const t=player.list[player.i];if(t&&t.b===b&&t.n===n)return player.stop();player.load([track(b,n,()=>{toast('تعذّر التسجيل، فنقرؤه قراءة آلية');if(x.isConnected)speaker(x,h[1])})],0,follow)}
 export async function people(){if(!N){N=(await data('narrators.json')).map((n,i)=>({i,id:n[0],name:n[1],bio:n[2],g:n[3],t:n[4],occ:n[5],by:n[6],up:n[7],down:n[8]}));N.id={};N.forEach(n=>N.id[n.id]=n)}return N}
 const G=[['صحابي','#a97b0f'],['ثقة فما فوقها','#178a50'],['صدوق ونحوه','#7d5cd6'],['مقبول','#1f7fb8'],['مجهول أو مستور','#8e8e93'],['ضعيف أو لين','#d9730d'],['متروك أو متهم','#c4001a'],['غير مصنف','#8e8e93']];
 const dot=g=>`<span class="dot" style="background:${G[g][1]}"></span>`;

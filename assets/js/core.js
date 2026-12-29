@@ -70,7 +70,7 @@ export function speaker(btn,text){
  btn.dataset.label=label;btn.dataset.on=1;btn.innerHTML=icon('pause',18)+' إيقاف';
  if(!btn.parentElement.nextElementSibling?.classList.contains('voicePick'))btn.parentElement.after(VoiceKit.picker());
  document.querySelectorAll('audio').forEach(a=>a.pause());player.stop();
- VoiceKit.speak(text,{end:off,fail(){off();toast('تعذّرت القراءة الآن. حاول مرة أخرى.')}})}
+ VoiceKit.speak(text,{end:off,cancel:off,fail(){off();toast('تعذّرت القراءة الآن. حاول مرة أخرى.')}})}
 
 /* مشغّل واحد عائم */
 export const player={a:null,list:[],i:0,on:null,

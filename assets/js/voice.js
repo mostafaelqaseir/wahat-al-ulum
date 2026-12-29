@@ -25,8 +25,23 @@ function phrases(t,max=220,split=true){
  if(cur)out.push(cur);return out
 }
 const speed=()=>+get('voice-speed','1')||1;
-let run=0,playing=[],asking=null;
-function stop(){run++;synth?.cancel();playing.forEach(s=>{s.onended=null;try{s.stop()}catch{}});playing=[];const d=asking;asking=null;d?.close();if(note.dataset.voice){delete note.dataset.voice;note.textContent=''}}
+let run=0,playing=[],asking=null,reading=null,gain=null;
+/* مستوى القراءة الآلية: مستقل عن التلاوات والتسجيلات */
+const storedLevel=Number(get('ulum-tts-volume','35'));
+let level=Number.isFinite(storedLevel)&&storedLevel>=5&&storedLevel<=100?Math.round(storedLevel):35;
+function levels(){
+ const row=document.createElement('label'),title=document.createElement('span'),value=document.createElement('b'),slider=document.createElement('input');
+ row.style.cssText='flex:1 0 100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.92rem';
+ title.textContent='مستوى القراءة الآلية';value.style.marginInlineStart='auto';
+ slider.type='range';slider.min=5;slider.max=100;slider.step=1;slider.dir='ltr';slider.setAttribute('aria-label',title.textContent);
+ slider.style.cssText='flex:1 0 100%;width:100%;height:40px;margin:0;accent-color:var(--accent,#178060)';
+ function paint(){slider.value=level;value.textContent=level.toLocaleString('ar-EG')+'٪';slider.setAttribute('aria-valuetext',value.textContent)}
+ row.className='ttsLevel';row.updateVolume=paint;paint();
+ slider.oninput=()=>{level=Number(slider.value);put('ulum-tts-volume',level);if(gain)gain.gain.value=level/100;document.querySelectorAll('.ttsLevel').forEach(x=>x.updateVolume?.())};
+ slider.onchange=()=>{slider.oninput();reading?.resume?.()};
+ row.append(title,value,slider);return row
+}
+function stop(){const previous=reading;reading=null;run++;synth?.cancel();playing.forEach(s=>{s.onended=null;try{s.stop()}catch{}});playing=[];const d=asking;asking=null;d?.close();if(note.dataset.voice){delete note.dataset.voice;note.textContent=''}previous?.cancel()}
 
 /* الصوت الطبيعي: نموذج «كريم» (Piper) بمحرك نُطق، يعمل داخل الجهاز ولا يرسل النص إلى أحد.
    التفاصيل والتراخيص في wahat-al-ulum/assets/tts/README.md */
@@ -39,19 +54,19 @@ const busy=t=>{say(t,120000);note.dataset.voice=1};
 function load(){return model??=import(TTS+'src/index.js').then(m=>m.createVoice('kareem',{device:'wasm',ortUrl:ORT,onProgress(p){if(p.totalBytes)share=Math.round(p.loaded/p.totalBytes*100);if(note.dataset.voice)busy(p.stage==='session'?'يُجهَّز الصوت الطبيعي…':get('voice-ready','')?'يُفتح الصوت الطبيعي…':'يُنزَّل الصوت الطبيعي مرة واحدة… '+share.toLocaleString('ar-EG')+'٪')}})).then(v=>{put('voice-ready','1');return v}).catch(e=>{model=null;throw e})}
 function wake(){ // داخل لمسة المستخدم، وإلا منعها آيفون
  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
- ctx??=new(window.AudioContext||window.webkitAudioContext)();ctx.resume()}
+ if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.connect(ctx.destination)}gain.gain.value=level/100;ctx.resume()}
 async function speakNatural(text,cb,id){
  try{const list=phrases(text,200);if(!model||!get('voice-ready',''))busy('يُجهَّز الصوت الطبيعي…');
   const v=await load();let at=0;
   for(let i=0;i<list.length;i++){
    if(id!==run)return;const r=await v.synthesize(list[i],{speed:speed()});if(id!==run)return;
    if(note.dataset.voice){delete note.dataset.voice;say('',1)}
-   const b=ctx.createBuffer(1,r.audio.length,r.sampleRate),s=ctx.createBufferSource();b.copyToChannel(r.audio,0);s.buffer=b;s.connect(ctx.destination);
+   const b=ctx.createBuffer(1,r.audio.length,r.sampleRate),s=ctx.createBufferSource();b.copyToChannel(r.audio,0);s.buffer=b;s.connect(gain);
    at=Math.max(at,ctx.currentTime+.06);s.start(at);at+=b.duration+(/[.!؟]$/.test(list[i])?.32:/[،؛:]$/.test(list[i])?.12:0);playing.push(s);cb.progress(i,list.length);
    s.onended=()=>{playing=playing.filter(x=>x!==s);if(id===run&&i===list.length-1)cb.end()};
    while(id===run&&at-ctx.currentTime>20)await new Promise(r=>setTimeout(r,400))} // نسبق القارئ بعشرين ثانية فقط
  }catch(e){console.warn('natural voice',e);if(id!==run)return;delete note.dataset.voice;
-  if(playing.length){stop();return cb.fail(e)}
+  if(playing.length){reading=null;stop();return cb.fail(e)}
   say('تعذّر فتح الصوت الطبيعي الآن، فنقرأ بصوت الجهاز.');speakDevice(text,cb,id)}
 }
 function ask(yes,no){ // قبل أول تنزيل فقط
@@ -62,20 +77,23 @@ function ask(yes,no){ // قبل أول تنزيل فقط
  d.onclick=e=>{e.stopPropagation();const v=e.target.closest('[data-v]')?.dataset.v;if(v){asking=null;d.close(v)}else if(e.target===d)d.close()};
  d.addEventListener('close',()=>{d.remove();if(d.returnValue==='y')yes();else no(d.returnValue==='n')});document.body.append(d);d.showModal()
 }
-function speak(text,{end=()=>{},fail=()=>{},progress=()=>{}}={}){
- stop();const id=run,cb={end,fail,progress};if(!clean(text))return false;
+function speak(text,{end=()=>{},fail=()=>{},progress=()=>{},cancel=()=>{}}={}){
+ stop();if(!clean(text))return false;
+ const id=run,cb={end(){reading=null;end()},fail(e){reading=null;fail(e)},progress};reading={cancel};
  if(!natural())return speakDevice(text,cb,id);
  if(get('voice-ready','')||model){wake();speakNatural(text,cb,id)}
- else ask(()=>{if(id===run){wake();speakNatural(text,cb,id)}},device=>{if(id!==run)return;if(device)speakDevice(text,cb,id);else end()});
+ else ask(()=>{if(id===run){wake();speakNatural(text,cb,id)}},device=>{if(id!==run)return;if(device)speakDevice(text,cb,id);else cb.end()});
  return true
 }
 function speakDevice(text,{end,fail,progress},id){
  if(!synth||!window.SpeechSynthesisUtterance){fail('none');return false}
+ let position=0;
  const begin=()=>{if(id!==run)return;const v=voice(),keep=[],list=phrases(text,v&&v.localService===false?200:600,false); // قطع أطول، فلا تتكرر الفجوات
-  list.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(v)u.voice=v;u.lang=v?.lang||'ar-SA';u.rate=speed();u.pitch=1;
-   u.onstart=()=>id===run&&progress(i,list.length);
+  if(reading)reading.resume=()=>{synth.cancel();run++;const now=run;setTimeout(()=>{if(now===run)speakDevice(list.slice(position).join(' '),{end,fail,progress},now)},60)};
+  list.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(v)u.voice=v;u.lang=v?.lang||'ar-SA';u.rate=speed();u.pitch=1;u.volume=level/100;
+   u.onstart=()=>{if(id===run){position=i;progress(i,list.length)}};
    u.onend=()=>{if(id===run&&i===list.length-1)end()};
-   u.onerror=e=>{if(id===run&&!/interrupted|canceled/.test(e.error||'')){stop();fail(e.error)}};keep.push(u);synth.speak(u)});
+   u.onerror=e=>{if(id===run&&!/interrupted|canceled/.test(e.error||'')){reading=null;stop();fail(e.error)}};keep.push(u);synth.speak(u)});
   speak.keep=keep};
  if(voices().length)setTimeout(begin,60);else{let once=false;const go=()=>{if(!once){once=true;begin()}};synth.addEventListener?.('voiceschanged',go,{once:true});setTimeout(go,900)}
  return true
@@ -87,7 +105,7 @@ function picker(){ // قائمة اختيار الصوت والسرعة
  if(!l.length)s.add(new Option('صوت الجهاز','',false,!nat));
  l.forEach(v=>s.add(new Option('الجهاز: '+v.name.replace(/Microsoft |Online |\(Natural\)| - Arabic.*/g,'').trim()+' · '+v.lang,v.voiceURI,false,!nat&&v===now)));
  [['0.85','هادئ'],['1','معتاد'],['1.2','سريع']].forEach(([v,t])=>r.add(new Option(t,v,false,String(speed())===v)));
- s.onchange=()=>{if(s.value==='kareem')put('voice-mode','kareem');else{put('voice-mode','device');put('voice-name',s.value)}};r.onchange=()=>put('voice-speed',r.value);box.append(s,r);return box
+ s.onchange=()=>{if(s.value==='kareem')put('voice-mode','kareem');else{put('voice-mode','device');put('voice-name',s.value)}};r.onchange=()=>put('voice-speed',r.value);box.append(s,r,levels());return box
 }
 
 /* ---------- المطابقة المرنة ---------- */
