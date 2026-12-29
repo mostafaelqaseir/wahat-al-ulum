@@ -66,9 +66,9 @@ export function size(d){const s=Math.min(1.7,Math.max(.8,+(get('read',1)+d*.1).t
 
 export async function page(v,[p]){await load();p=Math.min(604,Math.max(1,+p||1));const l=Q.a.filter(a=>a.page===p),pad=String(p).padStart(3,'0');put('last-ayah',l[0].s+':'+l[0].a);
  v.innerHTML=`<div class="stack page"><div class="row" style="justify-content:space-between"><a class="btn soft" ${p>1?`href="#/quran/page/${p-1}"`:'hidden'}>السابقة</a><b>صفحة ${ar(p)}</b><a class="btn soft" ${p<604?`href="#/quran/page/${p+1}"`:'hidden'}>التالية</a></div>
- <img alt="صفحة ${ar(p)} من مصحف المدينة" src="https://motakafi-mushaf.pages.dev/images/hafs/${pad}.webp"><p class="empty" hidden>تعذّرت صورة الصفحة. اقرأ النص بدلًا منها.</p><a class="btn" style="width:100%" href="#/quran/s/${l[0].s}/${l[0].a}">قراءة النص والتفسير</a>
+ <img class="${p>(page.last||0)?'fwd':'bwd'}" alt="صفحة ${ar(p)} من مصحف المدينة" src="https://motakafi-mushaf.pages.dev/images/hafs/${pad}.webp"><p class="empty" hidden>تعذّرت صورة الصفحة. اقرأ النص بدلًا منها.</p><a class="btn" style="width:100%" href="#/quran/s/${l[0].s}/${l[0].a}">قراءة النص والتفسير</a>
  <form class="find"><input class="field" inputmode="numeric" aria-label="رقم الصفحة" placeholder="رقم الصفحة ١ إلى ٦٠٤"><button class="btn soft">اذهب</button></form></div>`;
- $('img',v).onerror=e=>{e.target.hidden=true;$('.empty',v).hidden=false};$('form',v).onsubmit=e=>{e.preventDefault();const n=+latin($('.field',v).value);if(n>0&&n<605)location.hash='#/quran/page/'+n};
+ page.last=p;$('img',v).onerror=e=>{e.target.hidden=true;$('.empty',v).hidden=false};$('form',v).onsubmit=e=>{e.preventDefault();const n=+latin($('.field',v).value);if(n>0&&n<605)location.hash='#/quran/page/'+n};
  let x0;const im=$('img',v);im.ontouchstart=e=>x0=e.touches[0].clientX;im.ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60){const n=p+(d>0?1:-1);if(n>0&&n<605)location.hash='#/quran/page/'+n}}}
 
 /* ---------- ورقة الآية ---------- */

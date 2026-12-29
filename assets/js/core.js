@@ -23,6 +23,8 @@ const I={
  cap:'<path d="M12 5 2.500 9.500 12 14l9.500-4.500Z"/><path d="M6.500 11.700V16c1.600 1.700 3.400 2.500 5.500 2.500s3.900-.8 5.500-2.500v-4.300M21.500 9.500V15"/>',
  leaf:'<path d="M12 21v-9.500M12 11.500C12 7.800 9.200 5 4.800 4.800c.2 4.400 2.800 6.900 7.200 6.700ZM12 9.200c0-3.400 2.400-5.700 6.800-5.900-.2 4.200-2.600 6-6.800 5.900Z"/>',
  page:'<rect x="5" y="3" width="14" height="18" rx="2.500"/><path d="M8.500 8h7M8.500 12h7M8.500 16h4"/>',info:'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 7.800v.1"/>',text:'<path d="M4 18 9 6l5 12M5.700 14h6.600M16 18l2.500-6L21 18M16.800 16h3.400"/>'};
+I.sky='<circle cx="12" cy="12" r="2.500"/><ellipse cx="12" cy="12" rx="9.500" ry="4" transform="rotate(28 12 12)"/><ellipse cx="12" cy="12" rx="9.500" ry="4" transform="rotate(-28 12 12)"/>';
+I.up='<path d="M12 19V5.500M6 11l6-6 6 6"/>';
 export const icon=(n,s=24)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]||I.book}</svg>`;
 export const star=(c='')=>`<svg class="${c}" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.300" aria-hidden="true"><rect x="7.500" y="7.500" width="23" height="23" rx="2"/><rect x="7.500" y="7.500" width="23" height="23" rx="2" transform="rotate(45 19 19)"/></svg>`;
 const petals=(n,r,w)=>Array.from({length:n},(_,i)=>`<path transform="rotate(${i*360/n})" d="M0 ${-r}Q${w} ${-r*.62} ${w*.9} ${-r*.42}Q${w*.4} ${-r*.2} 0 0Q${-w*.4} ${-r*.2} ${-w*.9} ${-r*.42}Q${-w} ${-r*.62} 0 ${-r}Z"/>`).join('');
@@ -40,6 +42,13 @@ export function toggleMark(o){const l=marks(),i=l.findIndex(m=>m.id===o.id);i<0?
 const store=new Map();
 export function data(f){if(!store.has(f)){const p=fetch('assets/data/'+f).then(r=>{if(!r.ok)throw Error(r.status);return f.endsWith('.txt')?r.text():r.json()});p.catch(()=>store.delete(f));store.set(f,p)}return store.get(f)}
 export async function api(u){const r=await fetch(u,AbortSignal.timeout?{signal:AbortSignal.timeout(16000)}:{});if(!r.ok)throw Error(r.status);return r.json()}
+
+/* الحركة: تتوقف مع إعداد الجهاز أو من إعدادات التطبيق */
+export const motion=()=>get('motion',true)&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+export const webgl=()=>{try{const c=document.createElement('canvas');return !!(window.WebGL2RenderingContext&&c.getContext('webgl2'))}catch{return false}};
+export function reveal(root){if(!motion())return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+ $$('.card,.list,.sec,.note',root).forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('rv');io.observe(e)}})}
+export function tilt(root){if(!motion()||!matchMedia('(hover:hover)').matches)return;$$('.path',root).forEach(e=>{e.onpointermove=p=>{const b=e.getBoundingClientRect(),x=(p.clientX-b.left)/b.width-.5,y=(p.clientY-b.top)/b.height-.5;e.style.transform=`perspective(700px) rotateX(${-y*9}deg) rotateY(${x*11}deg) translateZ(8px)`;e.style.setProperty('--mx',(x+.5)*100+'%');e.style.setProperty('--my',(y+.5)*100+'%')};e.onpointerleave=()=>e.style.transform=''})}
 
 /* رسائل وأوراق */
 let tt;export function toast(t){let e=$('#toast');clearTimeout(tt);e.textContent=t;tt=setTimeout(()=>e.textContent='',2600)}
