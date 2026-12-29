@@ -24,16 +24,32 @@ function phrases(t,max=190){
   cur+=(cur?' ':'')+p}
  if(cur)out.push(cur);return out
 }
-let run=0;
-function stop(){run++;synth?.cancel()}
-function speak(text,{end=()=>{},fail=()=>{},progress=()=>{}}={}){
+let run=0,reading=null;
+const storedLevel=Number(get('ulum-tts-volume','35'));
+let level=Number.isFinite(storedLevel)&&storedLevel>=5&&storedLevel<=100?Math.round(storedLevel):35;
+function stop(){const previous=reading;reading=null;run++;synth?.cancel();previous?.cancel()}
+function levels(){
+ const row=document.createElement('label'),title=document.createElement('span'),value=document.createElement('b'),slider=document.createElement('input');
+ row.style.cssText='flex:1 0 100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.92rem';
+ title.textContent='مستوى القراءة الآلية';value.style.marginInlineStart='auto';
+ slider.type='range';slider.min=5;slider.max=100;slider.step=1;slider.dir='ltr';slider.setAttribute('aria-label',title.textContent);
+ slider.style.cssText='flex:1 0 100%;width:100%;height:40px;margin:0;accent-color:var(--accent,#178060)';
+ function paint(){slider.value=level;value.textContent=level.toLocaleString('ar-EG')+'٪';slider.setAttribute('aria-valuetext',value.textContent)}
+ row.className='ttsLevel';row.updateVolume=paint;paint();
+ slider.oninput=()=>{level=Number(slider.value);put('ulum-tts-volume',level);document.querySelectorAll('.ttsLevel').forEach(x=>x.updateVolume?.())};
+ slider.onchange=()=>{slider.oninput();reading?.resume()};
+ row.append(title,value,slider);return row
+}
+function speak(text,{end=()=>{},fail=()=>{},progress=()=>{},cancel=()=>{}}={}){
  if(!synth||!window.SpeechSynthesisUtterance){fail('none');return false}
  stop();const id=run,list=phrases(text);if(!list.length)return false;
+ let position=0;
+ reading={cancel,resume(){reading=null;speak(list.slice(position).join(" "),{end,fail,cancel,progress})}};
  const begin=()=>{if(id!==run)return;const v=voice(),keep=[];
-  list.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(v)u.voice=v;u.lang=v?.lang||'ar-SA';u.rate=+get('voice-rate','0.95')||.95;u.pitch=1;
-   u.onstart=()=>id===run&&progress(i,list.length);
-   u.onend=()=>{if(id===run&&i===list.length-1)end()};
-   u.onerror=e=>{if(id===run&&!/interrupted|canceled/.test(e.error||'')){stop();fail(e.error)}};keep.push(u);synth.speak(u)}); // كلها في الطابور: لا فجوة بين جملة وأخرى
+  list.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(v)u.voice=v;u.lang=v?.lang||'ar-SA';u.rate=+get('voice-rate','0.95')||.95;u.pitch=1;u.volume=level/100;
+   u.onstart=()=>{if(id===run){position=i;progress(i,list.length)}};
+   u.onend=()=>{if(id===run&&i===list.length-1){reading=null;end()}};
+   u.onerror=e=>{if(id===run&&!/interrupted|canceled/.test(e.error||'')){reading=null;stop();fail(e.error)}};keep.push(u);synth.speak(u)}); // كلها في الطابور: لا فجوة بين جملة وأخرى
   speak.keep=keep};
  if(voices().length)setTimeout(begin,60);else{let once=false;const go=()=>{if(!once){once=true;begin()}};synth.addEventListener?.('voiceschanged',go,{once:true});setTimeout(go,900)}
  return true
@@ -44,7 +60,7 @@ function picker(){ // قائمة اختيار الصوت والسرعة
  if(!l.length)s.add(new Option('صوت الجهاز الافتراضي',''));
  l.forEach(v=>s.add(new Option(v.name.replace(/Microsoft |Online |\(Natural\)| - Arabic.*/g,'').trim()+' · '+v.lang,v.voiceURI,false,v===now)));
  [['0.8','بطيء'],['0.95','معتاد'],['1.1','سريع']].forEach(([v,t])=>r.add(new Option(t,v,false,get('voice-rate','0.95')===v)));
- s.onchange=()=>put('voice-name',s.value);r.onchange=()=>put('voice-rate',r.value);box.append(s,r);return box
+ s.onchange=()=>put('voice-name',s.value);r.onchange=()=>put('voice-rate',r.value);box.append(s,r,levels());return box
 }
 
 /* ---------- المطابقة المرنة ---------- */

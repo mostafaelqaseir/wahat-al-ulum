@@ -8,7 +8,7 @@ const READER='قراءة مسجلة · Internet Archive';
 const track=(b,n,fail)=>({url:recording(b,n),title:title(b,n),sub:READER,b,n,fail});
 const follow=t=>{$$('.card.on').forEach(e=>e.classList.remove('on'));$$('[data-c=say]').forEach(e=>{if(e.dataset.rec)e.innerHTML=icon('play',18)+' استماع'});if(!t?.n)return;const e=$(`[data-h="${t.b}:${t.n}"]`);if(!e)return;e.classList.add('on');const s=$('[data-c=say]',e);if(s)s.innerHTML=icon('pause',18)+' إيقاف'};
 const span=s=>{const h=Math.floor(s/3600),m=Math.max(1,Math.round(s%3600/60));return(h?count(h,'ساعة','ساعتان','ساعات','ساعة'):'')+(h&&m?' و':'')+(m?count(m,'دقيقة','دقيقتان','دقائق','دقيقة'):'')};
-export function sayHadith(x,b,h){const n=h[0];if(!recording(b,n))return speaker(x,h[1]);const t=player.list[player.i];if(t&&t.b===b&&t.n===n)return player.stop();player.load([track(b,n,()=>{toast('تعذّر التسجيل، فنقرؤه بصوت الجهاز');if(x.isConnected)speaker(x,h[1])})],0,follow)}
+export function sayHadith(x,b,h){const n=h[0];if(x.dataset.on||!recording(b,n))return speaker(x,h[1]);const t=player.list[player.i];if(t&&t.b===b&&t.n===n)return player.stop();player.load([track(b,n,()=>{toast('تعذّر التسجيل، فنقرؤه بصوت الجهاز');if(x.isConnected)speaker(x,h[1])})],0,follow)}
 export async function people(){if(!N){N=(await data('narrators.json')).map((n,i)=>({i,id:n[0],name:n[1],bio:n[2],g:n[3],t:n[4],occ:n[5],by:n[6],up:n[7],down:n[8]}));N.id={};N.forEach(n=>N.id[n.id]=n)}return N}
 const G=[['صحابي','#a97b0f'],['ثقة فما فوقها','#178a50'],['صدوق ونحوه','#7d5cd6'],['مقبول','#1f7fb8'],['مجهول أو مستور','#8e8e93'],['ضعيف أو لين','#d9730d'],['متروك أو متهم','#c4001a'],['غير مصنف','#8e8e93']];
 const dot=g=>`<span class="dot" style="background:${G[g][1]}"></span>`;
@@ -39,7 +39,7 @@ export function card(b,h,q='',full){const[n,t,ch,g]=h,id='h'+b+':'+n,href=`#/had
 export function wire(root,find){root.addEventListener('click',async e=>{const x=e.target.closest('[data-c]');if(!x)return;const[b,n]=x.closest('[data-h]').dataset.h.split(':'),h=find(b,+n);if(!h)return;const href=`#/hadith/${b}/n/${n}`,t=h[1];let k=x.dataset.c;
  if(k==='more'){const row=(c,i,a,z)=>`<button data-k="${c}"><span class="ico">${icon(i,22)}</span><span class="grow"><b>${a}</b><small>${z}</small></span></button>`;
   const d=sheet(title(b,n),`<div class="list">${H.explain[b]?.[n]?row('exp','page','الشرح','معنى الحديث وفوائده'):''}${h[2].length?row('chain','people','السند','رواة الحديث بالترتيب ودرجاتهم'):''}${row('share','share','مشاركة','أرسل الحديث ورابطه')}${row('copy','copy','نسخ النص','مع اسم الكتاب والرقم')}${recording(b,+n)?row('robot','ear','قراءة آلية','بصوت الجهاز، وقد يخطئ في التشكيل'):''}</div>`);
-  k=await new Promise(r=>{d.addEventListener('click',q=>{const c=q.target.closest('[data-k]');if(c){r(c.dataset.k);d.close()}});d.addEventListener('close',()=>r(''))})}
+  k=await new Promise(r=>{let selected='';d.addEventListener('click',q=>{const c=q.target.closest('[data-k]');if(c){selected=c.dataset.k;d.close()}});d.addEventListener('close',()=>r(selected),{once:true})})}
  if(k==='say')sayHadith(x,b,h);if(k==='robot')speaker($('[data-c=say]',x.closest('[data-h]')),t);if(k==='copy')copy(t+'\n'+title(b,n));if(k==='share')share(title(b,n),t+'\n'+title(b,n),href);
  if(k==='mark')x.setAttribute('aria-pressed',toggleMark({id:'h'+b+':'+n,type:'حديث',title:title(b,n),text:t.slice(0,130),href}));
  if(k==='trip'){await people();journey(h[2],b,n)}
