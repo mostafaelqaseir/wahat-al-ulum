@@ -1,23 +1,27 @@
-"""Validate local module links, previews and catalogue consistency."""
+"""فحص البيانات والملفات قبل النشر · Validate bundled data and assets.
+python3 tools/check.py"""
+import json,re
 from pathlib import Path
-import json
-root=Path(__file__).resolve().parents[1]
-home=(root/'index.html').read_text(encoding='utf8')
-for name in ('quran','hadith'):
-    assert f'href="{name}.html"' in home
-    s=(root/(name+'.html')).read_text(encoding='utf8')
-    assert './?home' in s
-    for old in ('quran','wahat-al-hadith'):
-        assert f'mostafaelqaseir.github.io/{old}/' not in s
-for name in ('share','screens','quran','hadith'):
-    assert (root/'assets'/(name+'.jpg')).read_bytes().startswith(bytes.fromhex('ffd8'))
-def catalogue(name):
-    data=json.loads((root/'assets'/(name+'.json')).read_text(encoding='utf8'))
-    assert data and all(isinstance(book,int) and book>0 and title for cat,book,title,author in data)
-    print(name,len(data))
-    return data
-rows=catalogue('shamela')
-assert catalogue('quran')==[r for r in rows if 3<=r[0]<=5]
-assert catalogue('hadith')==[r for r in rows if 6<=r[0]<=10]
-assert any(cat==1 and 'التوحيد' in title for cat,book,title,author in rows)
-print('Landing HTML bytes:',len(home.encode()))
+R=Path(__file__).resolve().parents[1];D=R/'assets/data';J=lambda f:json.loads((D/f).read_text(encoding='utf8'))
+q=J('quran.json');assert len(q['surahs'])==114 and len(q['ayahs'])==6236
+rules={r['code'] for r in q['rules']}
+for s,a,page,juz,quarter,text in q['ayahs']:
+    codes=re.findall(r'\[([a-z])\[[^\[\]]*\]',text);plain=re.sub(r'\[[a-z]\[([^\[\]]*)\]',r'\1',text)
+    assert set(codes)<=rules and not re.search(r'[\[\]a-z0-9]',plain),(s,a)
+    assert 'ٱلْأَخِر' not in plain,(s,a)
+    assert 1<=page<=604 and 1<=juz<=30 and 1<=quarter<=240
+assert [sum(x[0]==s[0] for x in q['ayahs']) for s in q['surahs']]==[s[2] for s in q['surahs']]
+people=len(J('narrators.json'));h=J('hadith.json');total=0
+for b in h['books']:
+    seen=set();n=0
+    for c in b['chapters']:
+        rows=J(f"hadith/{b['id']}/{c[0]}.json");assert len(rows)==c[2]
+        for r in rows:
+            assert r[1].strip() and r[0] not in seen and all(0<=i<people for i in r[2]);seen.add(r[0]);n+=1
+    assert n==b['count']==len((D/f"search/{b['id']}.txt").read_text(encoding='utf8').splitlines());total+=n
+c=J('creed.json');assert len(c['tahawiyya'])==106 and len(c['tawhid'])==67
+books=J('books.json');assert len({x[1] for x in books})==len(books)
+src=''.join(p.read_text(encoding='utf8') for p in [R/'index.html',*(R/'assets/js').glob('*.js')])
+assert not re.search(r'github\.io/(quran|wahat-al-hadith)',src),'رابط إلى تطبيق آخر'
+for f in re.findall(r"'(assets/[^']+)'",(R/'sw.js').read_text(encoding='utf8')):assert (R/f).exists(),f
+print('سليم · OK:',len(q['ayahs']),'آية،',total,'حديث،',people,'راوٍ،',len(books),'كتاب')

@@ -1,72 +1,68 @@
 <div align="center">
 
-![واحة العلوم الإسلامية • Islamic Sciences Oasis](assets/share.jpg)
+![واحة العلوم الإسلامية](assets/share.jpg)
 
 # واحة العلوم الإسلامية · Islamic Sciences Oasis
 
-[**فتح التطبيق ↗**](https://mostafaelqaseir.github.io/wahat-al-ulum/)　 ·　 [English](#english)　 ·　 [الهيكل · Structure](#structure)
+[**فتح التطبيق ↗**](https://mostafaelqaseir.github.io/wahat-al-ulum/) · [English](#english)
 
 </div>
 
 <div dir="rtl">
 
-## نظرة عامة
+تطبيق ويب واحد مستقل للقرآن والحديث والعقيدة والتوحيد. كل الأقسام تعمل داخله، ولا تنقلك البطاقات إلى تطبيق آخر.
 
-تطبيق مستقل يجمع أربعة مسارات. تظهر في البداية زخرفة متحركة وآخر الآية ١١٤ من سورة طه. اضغط «دخول الواحة» أو فعّل تقليل الحركة لتخطي المقدمة.
+| القسم | ما فيه |
+| --- | --- |
+| القرآن وعلومه | السور والأجزاء، ألوان التجويد وأحكامه، سبعة تفاسير، كتب الإعراب، تلاوة آية بآية تتابع النص، صور مصحف المدينة، دروس مسموعة |
+| الحديث وعلومه | الكتب الستة بكتبها، سند كل حديث، تراجم الرواة وشبكة شيوخهم وتلاميذهم، المصطلح، شرح الأربعين النووية |
+| العقيدة | متن الطحاوية كاملًا وفهرس كتب العقيدة |
+| التوحيد | كتاب التوحيد بأبوابه ومسائله |
+| المكتبة | فهرس ٣٬٥٨٣ كتابًا من الشاملة |
 
-- [القرآن وعلومه](https://mostafaelqaseir.github.io/wahat-al-ulum/quran.html) · المصحف والتلاوة والتفسير والإعراب والتجويد.
-- [الحديث وعلومه](https://mostafaelqaseir.github.io/wahat-al-ulum/hadith.html) · الكتب الستة وشجرة الرواة والشروح.
-- [العقيدة](https://mostafaelqaseir.github.io/wahat-al-ulum/#aqida) · الطحاوية و٨٠٨ مداخل.
-- [التوحيد](https://mostafaelqaseir.github.io/wahat-al-ulum/#tawhid) · متن مقروء ومسموع و٦٠ عنوانًا ضمن العقيدة.
+**البحث:** شامل في كل الأقسام، بالكتابة أو بالصوت. إن لم توجد العبارة بلفظها عُرض الأقرب إليها.
 
-توجد نسختان محليتان للمصحف والحديث ولا تتزامنان تلقائيًا مع المستودعات الأصلية. يحتاج تشغيل التسجيلات وبعض النصوص إلى الإنترنت. لا تتوفر صوتيات لكل الكتب. راجع الشروح والأسانيد المرتبطة آليًا قبل الاستشهاد.
+**المحفوظات:** تُحفظ في متصفحك، ويمكن تصديرها واستيرادها.
 
-افتح **المكتبة الشاملة** وجرّب البحث عن «ابن حجر». يمكنك اختيار قسم ثم الضغط على عنوان لقراءة الكتاب في موقعه الأصلي. يضم الفهرس ٣٬٥٨٣ مدخلًا للعناوين والمؤلفين، ويُحمّل عند فتحه فقط. البحث في نصوص الكتب متاح عبر رابط الشاملة.
+**دون اتصال:** ما فتحته من قبل يبقى متاحًا. التلاوات والتفاسير والإعراب وصور المصحف تحتاج إلى الإنترنت.
 
-يشارك زر **مشاركة التطبيق** وصفًا ورابطًا، وينسخهما عند غياب المشاركة الأصلية. معاينة الصورة تعتمد على التطبيق المستقبِل.
+> التطبيق وسيلة قراءة وبحث، ولم يراجعه متخصص. الأسانيد مستخرجة آليًا. ارجع إلى المطبوع وأهل العلم في النقل والفتوى.
 
 </div>
 
-<p align="center"><img src="assets/screens.jpg" width="760" alt="المقدمة والمسارات • Intro and pathways"></p>
+![لقطات من التطبيق](assets/screens.jpg)
 
 ## English
 
-A standalone Arabic app with an animated, skippable welcome screen. Reduced motion bypasses the intro. The Quran and Hadith modules load locally on demand and do not automatically sync with their original projects. Creed and Tawhid feature selected readings and audio. The 60 Tawhid titles are a subset of 808 creed entries. Some texts and recordings require external services. Verify automatically matched explanations and narrator chains before citation.
+A single, self-contained Arabic web app for the Quran, the six Hadith collections, creed and tawhid. Every section runs inside this repository, with no jump to another app. It offers text and voice search with near-match results, tajweed colours, verse-by-verse recitation, hadith chains, narrator biographies, bookmarks and offline access to anything already opened. No build step, no accounts and no tracking.
 
-Open **المكتبة الشاملة** and try `ابن حجر`. Filter by category or author. The 3,583-entry title index loads on demand. Full texts open on Shamela. **مشاركة التطبيق** shares the app description and URL or copies them. Link previews depend on the receiving client.
+Hadith chains are extracted automatically and have not been reviewed by a specialist.
 
-## Structure
+## الملفات · Structure
 
-| Path | الوظيفة | Responsibility |
-| --- | --- | --- |
-| `index.html` | المقدمة والبطاقات والعقيدة والتوحيد | Intro, four paths and catalogue |
-| quran.html | المصحف | Local Quran module |
-| hadith.html | الحديث | Local Hadith module |
-| tools/check.py | التحقق من الفهارس والروابط | Local validation |
-| assets/quran.json · assets/hadith.json | فهارس المسارات | Module catalogues |
-| `assets/library.js` | فلترة الفهرس ومشاركة التطبيق | Catalogue filters and share controls |
-| `assets/shamela.json` | القسم ومعرّف الكتاب والعنوان والمؤلف | Category ID, book ID, title, author |
-| `assets/share.jpg` | غلاف معاينة الرابط | Social preview, 1200 × 630 |
-| `assets/screens.jpg` | لقطات من واجهة الهاتف | Mobile screenshots |
-
-
-### التشغيل والتحديث · Run and maintain
+| Path | الوظيفة · Role |
+| --- | --- |
+| `index.html` | صفحة التطبيق · App page |
+| `assets/css/app.css` | نظام التصميم · Design system |
+| `assets/js/app.js` | التنقل والرئيسية والبحث والمحفوظات · Routing, home, search, saved |
+| `assets/js/quran.js` · `hadith.js` · `creed.js` | الأقسام · Sections |
+| `assets/js/voice.js` | القراءة والبحث بالصوت · Speech |
+| `assets/data/` | النصوص والفهارس · Texts and indexes |
+| `sw.js` | العمل دون اتصال · Offline cache |
+| `tools/check.py` | فحص البيانات · Data checks |
+| `APPLE-UI-INSTRUCTIONS.md` | دليل التصميم · Design rules |
 
 ```sh
 python3 tools/check.py
 python3 -m http.server 8000
 ```
 
-من جذر المشروع افتح [النسخة المحلية](http://localhost:8000/). حدّث الفهرس من أقسام الشاملة مع الحفاظ على ترتيب الحقول ومعرّفات الكتب. اختبر البحث والمشاركة على هاتف قبل النشر.
+عند تغيير ملفات `assets/data` ارفع رقم `DATA` في `sw.js` حتى تصل النسخة الجديدة إلى من فتح التطبيق من قبل.
 
-Serve the repository root and open [localhost](http://localhost:8000/). No build or API key is required. Refresh the catalogue from the relevant categories, preserve IDs and field order, then test search and sharing. GitHub Pages serves the root of `main`.
+## المصادر · Sources
 
-### المصادر · Sources
-
-[العقيدة](https://shamela.ws/category/1) · [التفسير](https://shamela.ws/category/3) · [علوم القرآن](https://shamela.ws/category/4) · [القراءات](https://shamela.ws/category/5) · [السنة](https://shamela.ws/category/6) · [الشروح](https://shamela.ws/category/7) · [التخريج](https://shamela.ws/category/8) · [العلل](https://shamela.ws/category/9) · [علوم الحديث](https://shamela.ws/category/10)
-
-الفهرس لقطة ثابتة من العناوين، ولا يشمل ترخيصًا لإعادة نشر الكتب أو التسجيلات.  
-This catalogue is a static snapshot. Linked editions and recordings retain their respective rights.
-
-[Quran](https://mostafaelqaseir.github.io/quran/) · [Hadith](https://mostafaelqaseir.github.io/wahat-al-hadith/) · [Oasis](https://mostafaelqaseir.github.io/wahat-al-ulum/)
-
+- الحديث: [hadith-api](https://github.com/fawazahmed0/hadith-api) و[hadith-json](https://github.com/AhmedBaset/hadith-json)
+- «تقريب التهذيب» والطحاوية وكتاب التوحيد: [OpenITI](https://github.com/OpenITI)، برخصة CC BY-NC-SA 4.0
+- التفسير: [Quran.com](https://quran.com) · الإعراب: [Quranpedia](https://quranpedia.net) · التلاوة: [EveryAyah](https://everyayah.com)
+- فهرس الكتب: [المكتبة الشاملة](https://shamela.ws) · خط [Amiri Quran](https://github.com/aliftype/amiri) برخصة OFL
+- تبقى حقوق التسجيلات والطبعات المرتبطة لأصحابها.
