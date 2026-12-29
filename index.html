@@ -8,18 +8,45 @@
 <meta name="theme-color" content="#f2f2f7">
 <meta property="og:title" content="واحة العلوم الإسلامية">
 <meta property="og:description" content="القرآن بالتفسير والإعراب والتلاوة، والكتب الستة مسموعة مع رواتها، والعقيدة والتوحيد. ابحث بالكتابة أو بصوتك. مجاني، بلا إعلانات ولا حسابات.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="واحة العلوم الإسلامية"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:image" content="https://mostafaelqaseir.github.io/wahat-al-ulum/assets/share-2.jpg"><meta property="og:locale" content="ar_SA">
+<meta property="og:type" content="website"><meta property="og:site_name" content="واحة العلوم الإسلامية"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:image" content="https://mostafaelqaseir.github.io/wahat-al-ulum/assets/share-3.jpg"><meta property="og:locale" content="ar_SA">
 <meta property="og:url" content="https://mostafaelqaseir.github.io/wahat-al-ulum/">
-<meta property="og:image" content="https://mostafaelqaseir.github.io/wahat-al-ulum/assets/share-2.jpg">
+<meta property="og:image" content="https://mostafaelqaseir.github.io/wahat-al-ulum/assets/share-3.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="لقطتان من التطبيق مع مميزاته: القرآن بالتفسير، والكتب الستة مسموعة، وشجرة الرواة، والبحث بالصوت">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/amiri-quran.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* البوابة: يُكتب الاسم ثم تنفتح الصفحتان على التطبيق */
+#gate{position:fixed;inset:0;z-index:999;perspective:1500px;color:#fbf7ec;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#gate .lf{position:absolute;inset-block:0;width:50.2%;background:linear-gradient(100deg,#0c5a4d,#08372f);transform-style:preserve-3d;backface-visibility:hidden;will-change:transform}
+#gate .lf.r{right:0;transform-origin:100% 50%;background:linear-gradient(260deg,#0c5a4d,#08372f)}#gate .lf.l{left:0;transform-origin:0 50%}
+#gate .lf svg{position:absolute;inset-block:0;height:100%;width:100%}#gate .lf.l svg{transform:scaleX(-1)}
+#gate .lf path{fill:none;stroke:#bfe3d6;stroke-opacity:.34;stroke-width:1.300;vector-effect:non-scaling-stroke}#gate .lf svg{animation:gDraw 1.6s cubic-bezier(.4,0,.2,1) backwards}
+#gate .lf::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000,#0006);opacity:0}
+#gate .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+#gate .mk0{width:74px;height:74px;animation:gRise .9s .1s cubic-bezier(.2,.8,.2,1) backwards}
+#gate .nm{position:relative;font:400 clamp(2.1rem,9.500vw,4rem)/1.9 "Amiri Quran","Geeza Pro","Noto Naskh Arabic",serif;white-space:nowrap;padding:0 .3em}
+#gate .nm span{display:block;-webkit-mask:linear-gradient(to left,#000 47%,#0000 53%) 0 0/220% 100% no-repeat;mask:linear-gradient(to left,#000 47%,#0000 53%) 0 0/220% 100% no-repeat;animation:gWrite 1.7s .55s cubic-bezier(.45,.1,.4,1) both}
+#gate .nm::after{content:"";position:absolute;top:50%;width:9px;height:9px;margin:-4px;border-radius:50%;background:#fff;box-shadow:0 0 18px 7px #d8fff0b0;animation:gPen 1.7s .55s cubic-bezier(.45,.1,.4,1) both}
+#gate small{font:500 1rem/1.6 -apple-system,system-ui,"Segoe UI",sans-serif;color:#cfe6dd;animation:gRise .6s 1.900s backwards}
+#gate.open .in{opacity:0;transform:scale(1.06);transition:.38s}#gate.open .lf.r{transform:rotateY(108deg)}#gate.open .lf.l{transform:rotateY(-108deg)}
+#gate.open .lf{transition:transform 1.150s .22s cubic-bezier(.6,.02,.25,1)}#gate.open .lf::after{opacity:1;transition:opacity 1s .22s}
+#gate.open{pointer-events:none}
+@keyframes gDraw{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}@keyframes gRise{from{opacity:0;transform:translateY(16px) scale(.94)}}
+@keyframes gWrite{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}
+@keyframes gPen{0%{right:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{right:100%;opacity:0}}
+body.arrive main{animation:gArrive 1.200s .2s cubic-bezier(.2,.75,.2,1) backwards}@keyframes gArrive{from{opacity:.2;transform:scale(.93)}}
+</style>
 <link rel="stylesheet" href="assets/css/app.css">
 <script>try{const m=JSON.parse(localStorage.getItem('ulum3:look')||'"light"');if(m==='dark'||m==='system'&&matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.look='dark'}catch{}</script>
 </head>
 <body>
+<div id="gate" role="img" aria-label="واحة العلوم الإسلامية"><div class="lf l"><svg viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M0 26C24 42 72 52 74 92V200"/><path d="M0 34C20 48 63 57 65 94V200"/><path d="M0 12C36 30 86 44 88 90V200"/></svg></div><div class="lf r"><svg viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M0 26C24 42 72 52 74 92V200"/><path d="M0 34C20 48 63 57 65 94V200"/><path d="M0 12C36 30 86 44 88 90V200"/></svg></div><div class="in"><svg class="mk0" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 39c.600-5 .500-9-.200-13.500"/><path d="M31.800 25C29 18.500 23 15.500 15.500 18.500M31.800 25c2.800-6.500 9-9.500 16.500-6.500M31.800 25c-5.500-2-11.800.200-14 7M31.800 25c5.500-2 11.800.200 14 7M31.800 25c-1.500-5-4.800-9.500-9.800-12M31.800 25c1.500-5 4.800-9.500 9.800-12"/></g><path fill="currentColor" d="M30.600 53.500c-5-3.600-11.500-4.600-18.600-3.400V38.700c7.100-1.200 13.600-.200 18.600 3.900ZM33.400 53.500c5-3.600 11.500-4.600 18.600-3.400V38.700c-7.100-1.200-13.600-.200-18.600 3.900Z"/></svg><div class="nm"><span>واحة العلوم الإسلامية</span></div><small>القرآن · الحديث · العقيدة</small></div></div>
+<script>(()=>{const g=document.getElementById('gate');let ok=true;try{ok=!sessionStorage.getItem('gate')&&(localStorage.getItem('ulum3:motion')!=='false'&&localStorage.getItem('ulum3:gate')!=='false');sessionStorage.setItem('gate','1')}catch{}
+if(!ok||location.hash.length>2||matchMedia('(prefers-reduced-motion:reduce)').matches)return g.remove();
+let done;const open=()=>{if(done)return;done=1;document.body.classList.add('arrive');g.classList.add('open');setTimeout(()=>{g.remove();document.body.classList.remove('arrive')},1500)};
+g.onclick=open;addEventListener('keydown',open,{once:true});setTimeout(open,2700)})()</script>
 <header class="bar" id="bar"></header>
 <main id="main" tabindex="-1"><div id="view"></div><noscript>يحتاج التطبيق إلى تفعيل JavaScript.</noscript></main>
 <nav class="tabs" id="nav" aria-label="الأقسام"></nav>

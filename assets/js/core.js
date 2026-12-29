@@ -30,8 +30,8 @@ I.more='<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="
 I.up='<path d="M12 19V5.500M6 11l6-6 6 6"/>';
 export const icon=(n,s=24)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]||I.book}</svg>`;
 export const star=(c='')=>`<svg class="${c}" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.300" aria-hidden="true"><rect x="7.500" y="7.500" width="23" height="23" rx="2"/><rect x="7.500" y="7.500" width="23" height="23" rx="2" transform="rotate(45 19 19)"/></svg>`;
-const petals=(n,r,w)=>Array.from({length:n},(_,i)=>`<path transform="rotate(${i*360/n})" d="M0 ${-r}Q${w} ${-r*.62} ${w*.9} ${-r*.42}Q${w*.4} ${-r*.2} 0 0Q${-w*.4} ${-r*.2} ${-w*.9} ${-r*.42}Q${-w} ${-r*.62} 0 ${-r}Z"/>`).join('');
-export const ornament=(c='orn')=>`<svg class="${c}" viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width="1.200" aria-hidden="true"><g class="r"><circle r="96" stroke-dasharray="1 7" stroke-width="3" stroke-linecap="round"/>${petals(12,86,26)}</g><g class="r r2">${petals(8,48,20)}<circle r="54"/></g><circle r="9" fill="currentColor" stroke="none"/></svg>`;
+/* الشعار: نخلة الواحة تنبت من كتاب */
+export const logo=(c='logo')=>`<svg class="${c}" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 39c.600-5 .500-9-.200-13.500"/><path d="M31.800 25C29 18.500 23 15.500 15.500 18.500M31.800 25c2.800-6.500 9-9.500 16.500-6.500M31.800 25c-5.500-2-11.800.200-14 7M31.800 25c5.500-2 11.800.200 14 7M31.800 25c-1.500-5-4.800-9.500-9.800-12M31.800 25c1.500-5 4.800-9.500 9.800-12"/></g><path fill="currentColor" d="M30.600 53.500c-5-3.600-11.500-4.600-18.600-3.400V38.700c7.100-1.200 13.600-.200 18.600 3.900ZM33.400 53.500c5-3.600 11.500-4.600 18.600-3.400V38.700c-7.100-1.200-13.600-.200-18.600 3.900Z"/></svg>`;
 
 /* التخزين */
 const KEY='ulum3:';
@@ -48,7 +48,6 @@ export async function api(u){const r=await fetch(u,AbortSignal.timeout?{signal:A
 
 /* الحركة: تتوقف مع إعداد الجهاز أو من إعدادات التطبيق */
 export const motion=()=>get('motion',true)&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
-export const webgl=()=>{try{const c=document.createElement('canvas');return !!(window.WebGL2RenderingContext&&c.getContext('webgl2'))}catch{return false}};
 export function reveal(root){if(!motion())return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
  $$('.card,.list,.sec,.note',root).forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('rv');io.observe(e)}})}
 export function tilt(root){if(!motion()||!matchMedia('(hover:hover)').matches)return;$$('.path',root).forEach(e=>{e.onpointermove=p=>{const b=e.getBoundingClientRect(),x=(p.clientX-b.left)/b.width-.5,y=(p.clientY-b.top)/b.height-.5;e.style.transform=`perspective(700px) rotateX(${-y*9}deg) rotateY(${x*11}deg) translateZ(8px)`;e.style.setProperty('--mx',(x+.5)*100+'%');e.style.setProperty('--my',(y+.5)*100+'%')};e.onpointerleave=()=>e.style.transform=''})}

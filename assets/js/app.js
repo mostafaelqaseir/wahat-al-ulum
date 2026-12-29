@@ -1,10 +1,10 @@
 /* الهيكل والتنقل والصفحة الرئيسية والبحث الشامل والمحفوظات */
-import {$,$$,esc,ar,norm,icon,ornament,star,get,put,data,sheet,closeSheet,toast,marks,link,segs,fail,share,copy,motion,webgl,reveal,tilt} from './core.js';
+import {$,$$,esc,ar,norm,icon,logo,star,get,put,data,sheet,closeSheet,toast,marks,link,segs,fail,share,copy,motion,reveal,tilt} from './core.js';
 import * as Qr from './quran.js';import * as Hd from './hadith.js';import * as Cr from './creed.js';
 
 const view=$('#view'),bar=$('#bar'),nav=$('#nav');
 const TABS=[['','home','الرئيسية'],['quran','book','القرآن'],['hadith','hadith','الحديث'],['aqida','creed','العقيدة'],['more','more','المزيد']];
-nav.innerHTML=`<div class="brand">${ornament('')}<span>واحة العلوم<br>الإسلامية</span></div>`+TABS.map(([r,i,t])=>`<a href="#/${r}" data-r="${r}">${icon(i,24)}<span>${t}</span></a>`).join('');
+nav.innerHTML=`<div class="brand"><i class="lg">${logo()}</i><span>واحة العلوم<br>الإسلامية</span></div>`+TABS.map(([r,i,t])=>`<a href="#/${r}" data-r="${r}">${icon(i,24)}<span>${t}</span></a>`).join('');
 const TITLES={'':'واحة العلوم الإسلامية',quran:'القرآن وعلومه',hadith:'الحديث وعلومه',aqida:'العقيدة وعلومها',tawhid:'التوحيد',library:'المكتبة',search:'البحث',saved:'محفوظاتي',more:'المزيد',settings:'الإعدادات',about:'المصادر والمنهجية'};
 const PAGES={'':home,quran:(v,p)=>p[0]==='s'?Qr.surah(v,p.slice(1)):p[0]==='page'?Qr.page(v,p.slice(1)):Qr.index(v,p),hadith:Hd.index,aqida:Cr.aqida,tawhid:Cr.tawhid,library:(v,p)=>Cr.library(v,p),search,saved,settings,about,more};
 let ver=0,trail=0;const pos=new Map();let cur='';
@@ -23,14 +23,14 @@ addEventListener('hashchange',route);
 /* ---------- الرئيسية ---------- */
 const DAY=['20:114','2:152','2:186','3:139','13:28','14:7','39:53','65:3','94:5','2:286','16:97','49:13','3:103','25:63'];
 async function home(v){const day=Math.floor(Date.now()/864e5);
- v.innerHTML=`<div class="stack"><section class="hero"><div class="stage" aria-hidden="true">${ornament()}</div><h1>واحة العلوم الإسلامية</h1><p>القرآن والحديث والعقيدة في مكان واحد</p></section>
+ v.innerHTML=`<div class="stack"><section class="hero"><i class="lg">${logo()}</i><div><h1>واحة العلوم الإسلامية</h1><p>القرآن والحديث والعقيدة في مكان واحد</p></div></section>
  <form class="ask" id="hf"><input class="field" id="g-find" type="search" placeholder="عمّ تبحث؟" aria-label="بحث شامل" autocomplete="off"><button class="send" aria-label="بحث">${icon('up',22)}</button></form>
  <div class="scroll hints">${['إن مع العسر يسرا','إنما الأعمال بالنيات','آية الكرسي','بني الإسلام على خمس','فتح الباري'].map(x=>`<a class="chip" href="#/search?q=${encodeURIComponent(x)}">${x}</a>`).join('')}</div>
  <nav class="paths" aria-label="المسارات">${[['quran','book','القرآن وعلومه','قراءة وتفسير وتجويد واستماع'],['hadith','hadith','الحديث وعلومه','الكتب الستة والرواة والشروح'],['aqida','creed','العقيدة','الطحاوية وكتب العقيدة'],['tawhid','tawhid','التوحيد','كتاب التوحيد بأبوابه']].map(([h,i,t,s])=>`<a class="card path" href="#/${h}">${star('bgi')}<span class="ico">${icon(i,27)}</span><b>${t}</b><small>${s}</small></a>`).join('')}</nav>
  <div id="cont"></div><div class="two stack"><section class="card today"><header><b>آية اليوم</b><span id="ar"></span></header><div id="ad"><div class="load"></div></div></section><section class="card today"><header><b>حديث اليوم</b><span id="hr"></span></header><div id="hd"><div class="load"></div></div></section></div>
  <div class="list">${link('#/hadith/network/tree','hadith','شجرة الرواية','من النبي ﷺ إلى أصحاب الكتب الستة')}${link('#/hadith/network/orbits','sky','مدارات الرواة','الطبقات تدور جيلًا بعد جيل')}${link('#/library','shelf','المكتبة','٣٬٥٨٣ كتابًا في تسعة أقسام')}</div>
  <p style="text-align:center"><button class="btn soft" id="sh">مشاركة التطبيق</button></p></div>`;
- tilt(v);const st=$('.stage',v);if(motion()&&webgl()&&!navigator.connection?.saveData)import('./scene3d.js').then(m=>{if(!st.isConnected)return;const s=m.hero(st);st.classList.add('live');s.r.domElement.setAttribute('aria-hidden','true')}).catch(()=>{});
+ tilt(v);
  $('#hf').onsubmit=e=>{e.preventDefault();const q=$('#g-find').value.trim();if(q)location.hash='#/search?q='+encodeURIComponent(q)};
  $('#sh').onclick=shareApp;
  Qr.load().then(()=>{if(!$('#ad'))return;const a=Qr.verse(DAY[day%DAY.length]),l=Qr.verse(get('last-ayah',''));$('#ar').textContent=Qr.ref(a);$('#ad').innerHTML=`<p class="verse">${esc(a.t)}</p><a class="btn soft" style="margin-top:12px" href="#/quran/s/${a.s}/${a.a}">افتح الآية</a>`;
@@ -71,11 +71,12 @@ async function saved(v){const l=marks(),n=Object.entries(get('notes',{}));await 
 export function look(){const m=get('look','light'),d=m==='dark'||m==='system'&&matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.dataset.look=d?'dark':'light';document.documentElement.toggleAttribute('data-still',!motion());$('meta[name=theme-color]').content=d?'#000000':'#f2f2f7'}
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',look);
 async function settings(v){const m=get('look','light');v.innerHTML=`<div class="stack"><div class="lead"><h1>الإعدادات</h1></div><h2 class="small dim">المظهر</h2><div class="seg" role="group">${[['light','فاتح'],['dark','داكن'],['system','النظام']].map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===m}">${t}</button>`).join('')}</div>
- <div class="list"><div><span class="grow"><b id="ml">الحركة والمشاهد ثلاثية الأبعاد</b><small>أوقفها لتوفير البطارية</small></span><button class="switch" role="switch" id="mo-sw" aria-labelledby="ml" aria-checked="${get('motion',true)}"></button></div></div>
+ <div class="list"><div><span class="grow"><b id="ml">الحركة</b><small>أوقفها لتوفير البطارية</small></span><button class="switch" role="switch" id="mo-sw" aria-labelledby="ml" aria-checked="${get('motion',true)}"></button></div><div><span class="grow"><b id="gl">بوابة الافتتاح</b><small>تظهر مرة عند فتح التطبيق</small></span><button class="switch" role="switch" id="ga-sw" aria-labelledby="gl" aria-checked="${get('gate',true)}"></button></div></div>
  <h2 class="small dim">حجم نص القراءة</h2><div class="card gap"><p class="verse" style="font-size:calc(1.55rem*var(--read))">وَقُل رَّبِّ زِدْنِى عِلْمًا</p><div class="row"><button class="chip" data-z="-1">أصغر</button><button class="chip" data-z="1">أكبر</button></div></div>
  <h2 class="small dim">صوت القراءة الآلية</h2><div class="card gap" id="vc"><p class="dim small">يعتمد على الأصوات العربية المثبتة في جهازك. تلاوة القرآن وقراءة الحديث والشروح تسجيلات بشرية لا تتأثر بهذا الخيار.</p><div class="row"><button class="chip" id="tv">تجربة الصوت</button></div></div>
  <div class="list">${link('#/about','info','المصادر والمنهجية','')}${link('#/saved','mark','محفوظاتي','')}</div></div>`;
  $('#mo-sw').onclick=e=>{const n=!get('motion',true);put('motion',n);e.currentTarget.setAttribute('aria-checked',n);look()};
+ $('#ga-sw').onclick=e=>{const n=!get('gate',true);put('gate',n);e.currentTarget.setAttribute('aria-checked',n)};
  $('#vc').insertBefore(VoiceKit.picker(),$('#vc .row'));$$('[data-k]',v).forEach(b=>b.onclick=()=>{put('look',b.dataset.k);look();settings(v)});$$('[data-z]',v).forEach(b=>b.onclick=()=>Qr.size(+b.dataset.z));$('#tv').onclick=()=>VoiceKit.speak('عن أبي هريرة رضي الله عنه، أن النبي صلى الله عليه وسلم قال: مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا، سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ.',{fail:()=>toast('لا يوجد صوت عربي في هذا الجهاز')})}
 async function about(v){v.innerHTML=`<div class="stack"><div class="lead"><h1>المصادر والمنهجية</h1><p>ما في التطبيق ومن أين جاء وما حدوده.</p></div>${[
  ['نص القرآن','رواية حفص بعلامات التجويد. قورنت الآيات كلها (٦٬٢٣٦) آليًا بنسخة ثانية مستقلة في الحروف والتشكيل، وصُحح ما اختلف. صور الصفحات والتفاسير والإعراب والتلاوات تُجلب من مواقعها عند الطلب.'],

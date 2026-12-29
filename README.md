@@ -1,6 +1,6 @@
 <div align="center">
 
-![واحة العلوم الإسلامية](assets/share-2.jpg)
+![واحة العلوم الإسلامية](assets/share-3.jpg)
 
 # واحة العلوم الإسلامية · Islamic Sciences Oasis
 
@@ -24,7 +24,7 @@
 
 **البحث:** شامل في كل الأقسام، بالكتابة أو بالصوت. إن لم توجد العبارة بلفظها عُرض الأقرب إليها.
 
-**الحركة:** غلاف ثلاثي الأبعاد، وشجرة الرواية، ومدارات الرواة، ورحلة الحديث راويًا بعد راوٍ. لا موسيقى. تتوقف مع إعداد تقليل الحركة في الجهاز أو من الإعدادات.
+**الحركة:** بوابة افتتاح يُكتب فيها الاسم ثم تنفتح، وشجرة الرواية، ومدارات الرواة، ورحلة الحديث راويًا بعد راوٍ. لا موسيقى. تتوقف مع إعداد تقليل الحركة في الجهاز أو من الإعدادات.
 
 **المحفوظات:** تُحفظ في متصفحك، ويمكن تصديرها واستيرادها.
 
@@ -52,7 +52,6 @@ Hadith chains are extracted automatically and have not been reviewed by a specia
 | `assets/js/quran.js` · `hadith.js` · `creed.js` | الأقسام · Sections |
 | `assets/js/voice.js` | القراءة والبحث بالصوت · Speech |
 | `assets/js/viz.js` | الشجرة والمدارات · Tree and orbits |
-| `assets/js/scene3d.js` · `assets/vendor/three.min.js` | المشاهد ثلاثية الأبعاد · 3D scenes (three.js, MIT) |
 | `assets/data/` | النصوص والفهارس · Texts and indexes |
 | `sw.js` | العمل دون اتصال · Offline cache |
 | `tools/check.py` | فحص البيانات · Data checks |

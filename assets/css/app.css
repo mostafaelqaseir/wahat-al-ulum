@@ -53,7 +53,7 @@ body.playing main{padding-bottom:calc(200px + env(safe-area-inset-bottom))}
  .tabs{inset:12px 12px 12px auto;width:240px;margin:0;flex-direction:column;justify-content:flex-start;gap:4px;padding:16px 12px;border-radius:26px}
  .tabs a{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:46px;padding:0 12px;border-radius:13px;font-size:1rem;color:var(--text)}
  .brand{display:flex;align-items:center;gap:12px;padding:4px 8px 18px;font-weight:700;line-height:1.35}
- .brand svg{color:var(--gold);width:44px;flex:none}
+ .brand .lg{width:46px;height:46px;border-radius:13px}
 }
 
 /* عناصر */
@@ -96,9 +96,8 @@ progress{width:100%;height:8px;accent-color:var(--accent)}
 mark{background:color-mix(in srgb,var(--gold) 28%,transparent);color:inherit;border-radius:5px}
 
 /* الغلاف */
-.hero{text-align:center;padding:8px 0 4px}.hero .orn{width:116px;color:var(--gold);margin:auto;display:block}
-.hero h1{font-size:clamp(2rem,7vw,3rem);font-weight:700;color:var(--accent);margin-top:8px}.hero p{color:var(--dim);font-size:1.08rem}
-.orn .r{transform-origin:0 0;animation:spin 90s linear infinite}.orn .r2{animation-direction:reverse;animation-duration:140s}
+.lg{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:16px;color:#fdfaf1;background:linear-gradient(135deg,#17907a,#0a4d43)}.lg svg{width:88%}
+.hero{display:flex;align-items:center;gap:14px;padding:4px 0 2px}.hero h1{font-size:clamp(1.5rem,6.400vw,2.300rem);font-weight:700;line-height:1.35}.hero p{color:var(--dim);font-size:1rem}
 .paths{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .path{display:flex;flex-direction:column;min-height:172px;text-decoration:none;color:var(--text);position:relative;overflow:hidden;transition:transform .35s var(--spring),border-color .3s}
 .path:hover{transform:translateY(-3px);border-color:var(--accent)}.path:active{transform:scale(.98)}
@@ -114,9 +113,6 @@ mark{background:color-mix(in srgb,var(--gold) 28%,transparent);color:inherit;bor
 .hints{margin-top:12px!important}@media(min-width:760px){.hints{justify-content:center}}
 
 /* الحركة والمشاهد ثلاثية الأبعاد */
-.stage .orn{width:min(62%,230px)}[data-still] .stage .orn{width:132px}
-.stage{height:clamp(230px,38vh,340px);position:relative;display:grid;place-items:center;margin:-10px 0 -6px}.stage canvas{position:absolute;inset:0;animation:fade .9s}.stage.live .orn{opacity:0;transform:scale(.8);transition:.6s}
-.hero h1{background:linear-gradient(100deg,var(--accent) 35%,var(--gold) 50%,var(--accent) 65%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s ease-in-out infinite}@keyframes sheen{0%,60%{background-position:100% 0}100%{background-position:-60% 0}}
 .path{transform-style:preserve-3d;animation:rise .7s var(--spring) backwards}.path:nth-child(2){animation-delay:.07s}.path:nth-child(3){animation-delay:.14s}.path:nth-child(4){animation-delay:.21s}@keyframes rise{from{opacity:0;transform:perspective(700px) translateY(34px) rotateX(-22deg)}}
 .path::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(240px at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--gold) 24%,transparent),transparent 70%);transition:opacity .3s}.path:hover::after{opacity:1}.path .bgi{animation:spin 70s linear infinite}.path .ico{transition:transform .5s var(--spring)}.path:hover .ico{transform:translateZ(26px) scale(1.07)}
 .rv{opacity:0;transform:translateY(28px) scale(.985)}.rv.in{opacity:1;transform:none;transition:opacity .6s,transform .8s var(--spring)}
@@ -126,7 +122,6 @@ mark{background:color-mix(in srgb,var(--gold) 28%,transparent);color:inherit;bor
 .tripName{min-height:132px;display:grid;place-items:center}.tripName h3{font-size:1.22rem;margin:4px 0}.tripName small,.tripName span{color:#d5e9e4}.tripName .dot{display:inline-block;vertical-align:-1px}.tripIn{animation:tripIn .6s var(--spring)}@keyframes tripIn{from{opacity:0;transform:translateX(-34px)}}
 .chain li{animation:step .55s calc(var(--i,6)*90ms) var(--spring) backwards}@keyframes step{from{opacity:0;transform:translateX(26px)}}
 .page{perspective:1600px}.page img{transform-origin:right center;animation:flipF .65s var(--spring)}.page img.bwd{transform-origin:left center;animation-name:flipB}@keyframes flipF{from{transform:rotateY(70deg);opacity:.2}}@keyframes flipB{from{transform:rotateY(-70deg);opacity:.2}}
-[data-still] .stage{height:140px}
 [data-still] *,[data-still] *::before,[data-still] *::after{animation:none!important;transition:none!important}
 
 /* المصحف */
@@ -183,6 +178,7 @@ audio{width:100%;display:block}
 .acts{display:flex;align-items:center;gap:6px;margin-top:14px!important;padding-top:10px;border-top:.5px solid var(--line)}.acts .btn{min-height:44px;padding:6px 12px;font-size:.88rem;gap:6px;white-space:nowrap}.acts .ib{width:40px}.acts .ib+.ib{margin-inline-start:-6px}
 .card[data-h]{scroll-margin-top:76px;transition:border-color .3s,box-shadow .3s}.card.on{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent)}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:14px 6px;border-radius:var(--r);background:var(--surface);border:.5px solid var(--line);text-decoration:none;color:var(--text)}.tile b{font-weight:650;margin-top:5px}.tile small{color:var(--dim);font-size:.8rem;line-height:1.4}.tile:active{transform:scale(.97)}
-@media(max-width:759px){.stage{height:clamp(150px,22vh,200px);margin:-8px 0 -4px}.hero h1{font-size:1.9rem;margin-top:0}.hero p{font-size:1rem}.path{min-height:138px;padding:15px}.path .ico{width:44px;height:44px}.path b{padding-top:10px;font-size:1.1rem}}
+@media(max-width:759px){.path{min-height:138px;padding:15px}.path .ico{width:44px;height:44px}.path b{padding-top:10px;font-size:1.1rem}}
 body.playing main{padding-bottom:calc(280px + env(safe-area-inset-bottom))}
 @media(max-width:365px){.acts .btn svg{display:none}.acts .btn{padding:6px 11px}.card{padding:15px}}
+@media(min-width:760px){.hero{justify-content:center;padding:18px 0 8px}.lg{width:64px;height:64px;border-radius:18px}}
