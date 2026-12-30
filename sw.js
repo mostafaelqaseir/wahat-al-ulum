@@ -1,7 +1,7 @@
 /* يعمل دون اتصال بما فُتح من قبل: الواجهة من الشبكة أولًا، والبيانات والخط من الذاكرة أولًا.
    غيّر رقم DATA هنا وDATA_VERSION في core.js عند تحديث ملفات assets/data. */
-const SHELL='shell-13',DATA='data-5';
-const FILES=['./','index.html','assets/css/app.css','assets/js/app.js','assets/js/core.js','assets/js/quran.js','assets/js/hadith.js','assets/js/creed.js','assets/js/voice.js','assets/js/viz.js','assets/js/card.js','assets/fonts/amiri-quran.woff2','assets/icon.svg'];
+const SHELL='shell-14',DATA='data-6';
+const FILES=['./','index.html','assets/css/app.css','assets/js/app.js','assets/js/core.js','assets/js/quran.js','assets/js/hadith.js','assets/js/creed.js','assets/js/voice.js','assets/js/viz.js','assets/js/card.js','assets/js/matn.js','assets/fonts/amiri-quran.woff2','assets/icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES)).then(()=>skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^(shell|data)-/.test(x)&&![SHELL,DATA].includes(x)).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||!u.href.startsWith(registration.scope))return;

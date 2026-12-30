@@ -182,3 +182,13 @@ audio{width:100%;display:block}
 body.playing main{padding-bottom:calc(280px + env(safe-area-inset-bottom))}
 @media(max-width:365px){.acts .btn svg{display:none}.acts .btn{padding:6px 11px}.card{padding:15px}}
 @media(min-width:760px){.hero{justify-content:center;padding:18px 0 8px}.lg{width:64px;height:64px;border-radius:18px}}
+
+/* المتون وبطاقات المراجعة */
+.bayt{list-style:none;margin:0;padding:0}.bayt li{display:flex;gap:10px;align-items:flex-start;padding:10px 0}.bayt li+li{border-top:.5px solid var(--line)}
+.bayt .no{border:0;background:none;font:700 .82rem system-ui;min-width:44px;height:44px;cursor:pointer;border-radius:50%}.bayt p{flex:1;margin:0!important;display:grid;gap:0 28px;line-height:2.05}.bayt .aj{padding-inline-start:1.6em}
+@media(min-width:760px){.bayt p{grid-template-columns:1fr 1fr}.bayt .aj{padding:0}}
+.hide .bayt li,.hide.matn li{cursor:pointer}.hide .aj{filter:blur(9px);opacity:.5;user-select:none;transition:filter .25s,opacity .25s}.hide .on .aj{filter:none;opacity:1}
+.revgo{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text)}.revgo b{display:block;font-size:1.12rem}.revgo small{color:var(--dim)}
+.flash{min-height:230px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:12px;cursor:pointer}.flash h2{font-size:1.75rem}.flash>p{font-size:1.1rem;line-height:1.95}.flash .ev{border-top:.5px solid var(--line);padding-top:12px}
+#rg{appearance:none;width:100%;height:6px;border:0;border-radius:3px;overflow:hidden;background:var(--line)}#rg::-webkit-progress-bar{background:transparent}#rg::-webkit-progress-value{background:var(--accent)}#rg::-moz-progress-bar{background:var(--accent)}#ls [aria-current] .grow{font-weight:700;color:var(--accent)}
+@media(min-width:760px){.paths{grid-template-columns:repeat(3,1fr)}}

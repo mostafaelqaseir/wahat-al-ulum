@@ -29,6 +29,10 @@ assert len(used)>7500
 for b in h['books']:assert set(a['books']['files'].get(b['id'],{}))<={str(c[0]) for c in b['chapters']}
 assert len(J('tadabbur.json'))==604
 c=J('creed.json');assert len(c['tahawiyya'])==106 and len(c['tawhid'])==67
+m=J('matn/malik.json');assert len(m)==82 and [x[1] for x in m]==[1+sum(len(y[2]) for y in m[:i]) for i in range(82)] and sum(len(x[2]) for x in m)==1002 and all(a.strip() and z.strip() for x in m for a,z in x[2])
+assert sum(len(x[2]) for x in J('matn/suyuti.json'))==994 and len(J('matn/bayquni.json')[0][2])==34
+assert [x[0] for x in J('matn/nawawi.json')]==list(range(1,43)) and all(x[3] and x[4] for x in J('matn/nawawi.json'))
+assert len(J('matn/cards.json'))==36 and all(1<=n<=34 for x in J('matn/cards.json') for n in x[2])
 books=J('books.json');assert len({x[1] for x in books})==len(books)
 src=''.join(p.read_text(encoding='utf8') for p in [R/'index.html',*(R/'assets/js').glob('*.js')])
 assert not re.search(r'github\.io/(quran|wahat-al-hadith)',src),'رابط إلى تطبيق آخر'

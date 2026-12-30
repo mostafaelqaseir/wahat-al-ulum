@@ -69,6 +69,9 @@ python3 -m http.server 8000
 - الحديث: [hadith-api](https://github.com/fawazahmed0/hadith-api) و[hadith-json](https://github.com/AhmedBaset/hadith-json)
 - «تقريب التهذيب» والطحاوية وكتاب التوحيد: [OpenITI](https://github.com/OpenITI)، برخصة CC BY-NC-SA 4.0
 - التفسير: [Quran.com](https://quran.com) · الإعراب: [Quranpedia](https://quranpedia.net) · التلاوة: [EveryAyah](https://everyayah.com)
+- المتون: [mutoon-api](https://github.com/Shk199/mutoon-api) مع مقارنة بنصوص OpenITI · قراءاتها وشروحها من [Internet Archive](https://archive.org)
+- كتب الشيخ طارق عوض الله: [المكتبة الوقفية](https://waqfeya.net)، و[لغة المحدث](https://archive.org/details/hussien.abdelrazek-logat.elmohadeth.pdf)، و[نسختها المسموعة](https://www.youtube.com/watch?v=CdrGP7haHmo)
+- قاعدة الإضافة: كل ما يُضاف يكون مقروءًا ومسموعًا.
 - فهرس الكتب: [المكتبة الشاملة](https://shamela.ws) · خط [Amiri Quran](https://github.com/aliftype/amiri) برخصة OFL
 - تبقى حقوق التسجيلات والطبعات المرتبطة لأصحابها.
 
