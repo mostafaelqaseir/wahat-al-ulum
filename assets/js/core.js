@@ -23,6 +23,7 @@ const I={
  cap:'<path d="M12 5 2.500 9.500 12 14l9.500-4.500Z"/><path d="M6.500 11.700V16c1.600 1.700 3.400 2.500 5.500 2.500s3.900-.8 5.500-2.500v-4.300M21.500 9.500V15"/>',
  leaf:'<path d="M12 21v-9.500M12 11.500C12 7.800 9.200 5 4.800 4.800c.2 4.400 2.800 6.900 7.200 6.700ZM12 9.200c0-3.400 2.400-5.700 6.800-5.900-.2 4.200-2.600 6-6.800 5.900Z"/>',
  page:'<rect x="5" y="3" width="14" height="18" rx="2.500"/><path d="M8.500 8h7M8.500 12h7M8.500 16h4"/>',info:'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 7.800v.1"/>',text:'<path d="M4 18 9 6l5 12M5.700 14h6.600M16 18l2.500-6L21 18M16.800 16h3.400"/>'};
+I.palette='<path d="M12 3.500a8.500 8.500 0 1 0 0 17c1.500 0 2-1 1.600-2.100-.6-1.700.3-2.900 2-2.900h2.200a2.700 2.700 0 0 0 2.700-2.800C20.300 7.500 16.700 3.500 12 3.500Z"/><circle cx="8" cy="11" r=".9" fill="currentColor"/><circle cx="11" cy="7.600" r=".9" fill="currentColor"/><circle cx="15.500" cy="9" r=".9" fill="currentColor"/>';
 I.sky='<circle cx="12" cy="12" r="2.500"/><ellipse cx="12" cy="12" rx="9.500" ry="4" transform="rotate(28 12 12)"/><ellipse cx="12" cy="12" rx="9.500" ry="4" transform="rotate(-28 12 12)"/>';
 const skip=d=>`<g ${d>0?'':'transform="matrix(-1 0 0 1 24 0)"'}><path d="M12 4.200a8.300 8.300 0 1 0 7.600 5"/><path d="M11.800 1.300 15 4.200l-3.200 2.900"/></g><text x="12" y="15.800" text-anchor="middle" font-size="7.800" font-weight="700" fill="currentColor" stroke="none" style="font-family:system-ui">10</text>`;
 I.fwd=skip(1);I.rew=skip(-1);
@@ -35,6 +36,7 @@ export const logo=(c='logo')=>`<svg class="${c}" viewBox="0 0 64 64" aria-hidden
 
 /* التخزين */
 const KEY='ulum3:';
+export const SITE=location.origin+location.pathname;
 export const get=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch{return d}};
 export const put=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v));return true}catch{toast('تعذّر الحفظ في هذا المتصفح');return false}};
 export const marks=()=>{const m=get('marks',[]);return Array.isArray(m)?m.filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&/^#\//.test(x.href)):[]};
@@ -63,7 +65,7 @@ export function sheet(title,html,onclose){
  d.addEventListener('close',()=>{VoiceKit.stop();if(current===d)current=null;d.remove();onclose?.()});document.body.append(d);d.showModal();return d}
 export const closeSheet=()=>current?.close();
 export async function copy(t){try{await navigator.clipboard.writeText(t);toast('تم النسخ')}catch{const d=sheet('انسخ النص',`<textarea class="field" rows="8" readonly>${esc(t)}</textarea>`);$('textarea',d).select()}}
-export async function share(title,text,href){const url=location.origin+location.pathname+(href||location.hash);if(navigator.share)try{return await navigator.share({title,text,url})}catch(e){if(e.name==='AbortError')return}copy(text+'\n'+url)}
+export async function share(title,text,href){const url=SITE+(href||location.hash);if(navigator.share)try{return await navigator.share({title,text,url})}catch(e){if(e.name==='AbortError')return}copy(text+'\n'+url)}
 export function speaker(btn,text){
  if(btn.dataset.on){VoiceKit.stop();return off()}
  const label=btn.innerHTML;function off(){btn.innerHTML=btn.dataset.label;delete btn.dataset.on}

@@ -47,7 +47,10 @@ Hadith chains are extracted automatically and have not been reviewed by a specia
 | Path | الوظيفة · Role |
 | --- | --- |
 | `index.html` | صفحة التطبيق · App page |
-| `assets/css/app.css` | نظام التصميم · Design system |
+| `assets/css/app.css` | التخطيط والأساس · Layout base |
+| `assets/css/clay.css` · `assets/js/clay.js` | مظهر الطين ومُبدّل الألوان · Claymorphism look |
+| `assets/css/themes.css` | سبع عشرة لوحة ألوان · Color palettes |
+| `CLAYMORPHISM-DESIGN-SYSTEM.md` | مرجع مظهر الطين · Clay reference |
 | `assets/js/app.js` | التنقل والرئيسية والبحث والمحفوظات · Routing, home, search, saved |
 | `assets/js/quran.js` · `hadith.js` · `creed.js` | الأقسام · Sections |
 | `assets/js/voice.js` | القراءة والبحث بالصوت · Speech |
@@ -72,7 +75,7 @@ python3 -m http.server 8000
 - المتون: [mutoon-api](https://github.com/Shk199/mutoon-api) مع مقارنة بنصوص OpenITI · قراءاتها وشروحها من [Internet Archive](https://archive.org)
 - كتب الشيخ طارق عوض الله: [المكتبة الوقفية](https://waqfeya.net)، و[لغة المحدث](https://archive.org/details/hussien.abdelrazek-logat.elmohadeth.pdf)، و[نسختها المسموعة](https://www.youtube.com/watch?v=CdrGP7haHmo)
 - قاعدة الإضافة: كل ما يُضاف يكون مقروءًا ومسموعًا.
-- فهرس الكتب: [المكتبة الشاملة](https://shamela.ws) · خط [Amiri Quran](https://github.com/aliftype/amiri) برخصة OFL
+- فهرس الكتب: [المكتبة الشاملة](https://shamela.ws) · خط [Amiri Quran](https://github.com/aliftype/amiri) و[IBM Plex Sans Arabic](https://github.com/IBM/plex) برخصة OFL
 - تبقى حقوق التسجيلات والطبعات المرتبطة لأصحابها.
 
 ## بطاقة المشاركة والصوت الطبيعي

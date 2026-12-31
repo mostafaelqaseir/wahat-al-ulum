@@ -1,5 +1,5 @@
 /* القرآن وعلومه: الفهرس والقراءة والتجويد والتفسير والإعراب والاستماع */
-import {$,$$,esc,ar,latin,norm,icon,star,get,put,data,api,sheet,share,copy,toast,speaker,player,marked,toggleMark,link,segs,external,hl} from './core.js';
+import {$,$$,esc,ar,latin,norm,icon,star,get,put,data,api,sheet,share,copy,toast,speaker,player,marked,toggleMark,link,segs,external,hl,SITE} from './core.js';
 let Q;const by={};
 export async function load(){if(Q)return Q;const d=await data('quran.json');Q=d;Q.name={};Q.s={};
  d.surahs.forEach(s=>{const a={n:s[0],name:s[1].normalize('NFC').replace(/[\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g,'').replace(/ٱ/g,'ا'),plain:norm(s[1]),count:s[2],rev:s[3],page:s[4]};Q.s[a.n]=a});
@@ -95,7 +95,7 @@ export function ayah(a,tab='tafsir'){const id='q'+a.s+':'+a.a,href=`#/quran/s/${
   if(t==='more'){const K=await data('knowledge.json').catch(()=>({items:[]}));if(my!==ver)return;const k=K.items.filter(e=>e.ayahs.some(x=>x.surah===a.s&&x.ayah===a.a));body.innerHTML=`<div class="card gap"><b>القرآن تدبر وعمل · صفحة ${ar(a.page)}</b><p class="dim small">وقفات وتوجيهات وعمل بآيات هذه الصفحة</p><div class="row"><button class="btn soft" data-x="tdb">${icon('play',18)} استماع</button>${tdbLinks(a.page)}</div></div>${k.length?`<div class="list">${k.map(e=>link('#/quran/knowledge/'+e.id,'leaf',esc(e.title),esc(e.subtitle||''))).join('')}</div>`:''}<p class="dim small">صفحة ${ar(a.page)} · الجزء ${ar(a.juz)} · الحزب ${ar(Math.ceil(a.q/4))}</p><label class="small" for="nt"><b>ملاحظتي</b></label><textarea id="nt" class="field" rows="3" placeholder="تُحفظ في هذا المتصفح فقط">${esc(get('notes',{})[id]||'')}</textarea>`;$('#nt',body).oninput=e=>{const n=get('notes',{});e.target.value.trim()?n[id]=e.target.value:delete n[id];put('notes',n)}}};
  const err=(m,f)=>{const t=$('#tx',body)||body;t.className='';t.innerHTML=`<p class="dim">${m}</p><button class="btn soft">إعادة المحاولة</button>`;$('button',t).onclick=f};
  d.onclick=e=>{const t=e.target.closest('[data-t]');if(t)return show(t.dataset.t);const l=e.target.closest('a[href^="#/"]');if(l)return d.close();const x=e.target.closest('[data-x]')?.dataset.x;if(!x)return;
-  if(x==='play'){d.close();play(a.s,a.a)}if(x==='tdb'){d.close();tadabbur(a.page,a.s)}if(x==='mark')e.target.closest('button').setAttribute('aria-pressed',toggleMark({id,type:'آية',title:ref(a),text:a.t.slice(0,110),href}));if(x==='copy')copy(txt);if(x==='share')ShareCard.open({kind:'ayah',text:a.t,n:a.a,ref:'سورة '+ref(a),app:'واحة العلوم الإسلامية',mark:'palm',link:location.origin+location.pathname+href});
+  if(x==='play'){d.close();play(a.s,a.a)}if(x==='tdb'){d.close();tadabbur(a.page,a.s)}if(x==='mark')e.target.closest('button').setAttribute('aria-pressed',toggleMark({id,type:'آية',title:ref(a),text:a.t.slice(0,110),href}));if(x==='copy')copy(txt);if(x==='share')ShareCard.open({kind:'ayah',text:a.t,n:a.a,ref:'سورة '+ref(a),app:'واحة العلوم الإسلامية',mark:'palm',link:SITE+href});
   if(x==='next'||x==='prev'){const n=Q.a[Q.a.indexOf(a)+(x==='next'?1:-1)];if(n)ayah(n)}};
  show(tab)}
 

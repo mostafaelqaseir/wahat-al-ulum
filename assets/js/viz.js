@@ -4,6 +4,8 @@ export let NARRATORS=[];export const NARR_BY_ID={};let STUDENTS_OF={},TEACHERS_O
 const CATS=['companion','thiqa','saduq','maqbul','majhul','daif','matruk','unclassified'],BK=['bukhari','muslim','abudawud','tirmidhi','nasai','ibnmajah'];
 export const state={view:'tree',mode:'all',book:'',grade:'',selected:null,pathFrom:null,pathTo:null,pathResult:null,treeSelected:null,treeCollapsed:{},treeExtra:{}};
 export function setup(people,links){if(NARRATORS.length)return;NARRATORS=people.map(n=>({idx:n.i,id:n.id,name:n.name,gradeCat:CATS[n.g],tabaqa:n.t,occ:n.occ,teachers:n.up,students:n.down,books:BK.filter((b,i)=>n.by[i]).join(',')}));NARRATORS.forEach(n=>NARR_BY_ID[n.id]=n);STUDENTS_OF=links.down;TEACHERS_OF=links.up;TOP_COMPANIONS=NARRATORS.filter(n=>n.gradeCat==='companion'&&n.occ).sort((a,b)=>b.occ-a.occ)}
+/* ألوان الرسوم من لوحة الطين المختارة، وتُقرأ مرة لكل لوحة */
+let cvKey,cvMap={};const cv=n=>{const d=document.documentElement,k=d.dataset.theme+d.dataset.look;if(k!==cvKey){cvKey=k;cvMap={}}return cvMap[n]??=getComputedStyle(d).getPropertyValue('--'+n).trim()};
 const isDark=()=>document.documentElement.dataset.look==='dark',fxOn=motion;
 var GRADE_COLORS={companion:"#a97b0f",thiqa:"#178a50",saduq:"#7d5cd6",maqbul:"#1f7fb8",majhul:"#8e8e93",daif:"#d97a1f",matruk:"#d6455b",unclassified:"#6b7c8d"};
 var GRADE_COLORS_DARK={companion:"#ffd60a",thiqa:"#30d158",saduq:"#bf5af2",maqbul:"#64d2ff",majhul:"#aeaeb2",daif:"#ff9f0a",matruk:"#ff6482",unclassified:"#8fa3b8"};
@@ -46,7 +48,7 @@ function ensureLoop(){ if(loopRunning)return; loopRunning=true;
   if(now-lastFrame<33&&!activeViz.some(function(v){return v.interacting;}))return;
   lastFrame=now;
   activeViz=activeViz.filter(function(v){return v.canvas.isConnected;});
-  activeViz.forEach(function(v){ if(!v.visible())return;var a=v.view,key=[a.x,a.y,a.k,v.canvas.clientWidth,isDark()].join(":");if(!fxOn()&&v.staticKey===key)return;v.staticKey=fxOn()?null:key;v.draw(fxOn()?now/1000:0); });
+  activeViz.forEach(function(v){ if(!v.visible())return;var a=v.view,key=[a.x,a.y,a.k,v.canvas.clientWidth,isDark(),document.documentElement.dataset.theme].join(":");if(!fxOn()&&v.staticKey===key)return;v.staticKey=fxOn()?null:key;v.draw(fxOn()?now/1000:0); });
  }
  requestAnimationFrame(tick);
 }
@@ -87,7 +89,7 @@ function vizBackground(ctx,w,h,t,fx){
  var dark=isDark();
  var g=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.max(w,h)*.75);
  if(dark){g.addColorStop(0,"#121a3d");g.addColorStop(.55,"#0a1028");g.addColorStop(1,"#05081a");}
- else{g.addColorStop(0,"#ffffff");g.addColorStop(.55,"#f4f6f2");g.addColorStop(1,"#e9f0e8");}
+ else{g.addColorStop(0,cv("panel"));g.addColorStop(.55,cv("project1"));g.addColorStop(1,cv("card1"));}
  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
  (dark?[[.22,.24,.42,"rgba(96,120,255,0.13)"],[.82,.78,.38,"rgba(246,205,115,0.10)"],[.65,.15,.3,"rgba(127,224,180,0.08)"]]
       :[[.22,.24,.42,"rgba(27,122,77,0.07)"],[.82,.78,.38,"rgba(232,199,102,0.12)"],[.65,.15,.3,"rgba(100,180,255,0.07)"]]
@@ -98,7 +100,7 @@ function vizBackground(ctx,w,h,t,fx){
  var stars=dark?130:70;
  for(var i=0;i<stars;i++){var x=hash01(i*3+1)*w,y=hash01(i*7+2)*h;
   var tw=fx?.35+.65*Math.abs(Math.sin(t*.8+i)):.7;
-  ctx.globalAlpha=(dark?.5:.22)*tw;ctx.fillStyle=dark?"#ffeec2":"#1b7a4d";
+  ctx.globalAlpha=(dark?.5:.22)*tw;ctx.fillStyle=dark?"#ffeec2":cv("tint");
   ctx.beginPath();ctx.arc(x,y,hash01(i)*1.4+.4,0,6.283);ctx.fill();}
  ctx.globalAlpha=1;
 }
@@ -351,7 +353,7 @@ function mountTree(canvas,opts){
   /* سماء الشجرة: فاتحة خضراء نهارًا، ليلية في المظهر الداكن */
   var g=ctx.createLinearGradient(0,0,0,h);
   if(dark){g.addColorStop(0,"#071426");g.addColorStop(.62,"#0a2018");g.addColorStop(1,"#12301c");}
-  else{g.addColorStop(0,"#ffffff");g.addColorStop(.62,"#eef6ea");g.addColorStop(1,"#e2efdc");}
+  else{g.addColorStop(0,cv("panel"));g.addColorStop(.62,cv("project1"));g.addColorStop(1,cv("card1"));}
   ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
   for(var i=0;i<(dark?90:36);i++){ctx.globalAlpha=dark?.35+.4*Math.abs(Math.sin(t*.7+i)):.1+.14*Math.abs(Math.sin(t*.7+i));
    ctx.fillStyle=dark?"#ffeec2":"#ffffff";ctx.beginPath();
@@ -361,7 +363,7 @@ function mountTree(canvas,opts){
   ctx.save();ctx.translate(cx,cy);ctx.scale(k,k);
   var placed=viz._placed||layoutTree(roots);viz._placed=placed;
   /* الأرض والجذور */
-  ctx.fillStyle=dark?"rgba(24,64,38,.9)":"#cfe6c8";
+  ctx.fillStyle=dark?"rgba(24,64,38,.9)":cv("accentsoft");
   ctx.beginPath();ctx.ellipse(0,330,1150,190,0,0,6.283);ctx.fill();
   ctx.strokeStyle="rgba(120,84,50,.75)";ctx.lineCap="round";
   for(var ri=-4;ri<=4;ri++){ctx.lineWidth=7-Math.abs(ri);

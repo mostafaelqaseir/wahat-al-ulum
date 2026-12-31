@@ -1,6 +1,6 @@
 /* الهيكل والتنقل والصفحة الرئيسية والبحث الشامل والمحفوظات */
 import {$,$$,esc,ar,norm,icon,logo,star,get,put,data,sheet,closeSheet,toast,marks,link,segs,fail,share,copy,motion,reveal,tilt} from './core.js';
-import * as Qr from './quran.js';import * as Hd from './hadith.js';import * as Cr from './creed.js';import * as Mt from './matn.js';
+import * as Qr from './quran.js';import * as Hd from './hadith.js';import * as Cr from './creed.js';import * as Mt from './matn.js';import {theme,applyTheme,swatches,pick,oasis} from './clay.js';
 
 const view=$('#view'),bar=$('#bar'),nav=$('#nav');
 const TABS=[['','home','الرئيسية'],['quran','book','القرآن'],['hadith','hadith','الحديث'],['aqida','creed','العقيدة'],['more','more','المزيد']];
@@ -10,8 +10,8 @@ const PAGES={'':home,quran:(v,p)=>p[0]==='s'?Qr.surah(v,p.slice(1)):p[0]==='page
 let ver=0,trail=0;const pos=new Map();let cur='';
 async function route(){closeSheet();document.body.style.overflow='';$$('dialog.trip').forEach(d=>d.close());VoiceKit.stop();const[path,qs]=location.hash.replace(/^#\/?/,'').split('?'),p=path.split('/').filter(Boolean).map(x=>{try{return decodeURIComponent(x)}catch{return x}}),r=p[0]||'',my=++ver;pos.set(cur,scrollY);cur=location.hash;
  const fn=PAGES[r]||PAGES[''],tab=r==='tawhid'?'aqida':['library','saved','settings','about','matn'].includes(r)?'more':r;$$('a',nav).forEach(a=>a.dataset.r===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- bar.innerHTML=`<div>${r?`<button class="ib" id="bk" aria-label="رجوع">${icon('back')}</button>`:''}<h2>${TITLES[r]||TITLES['']}</h2>${r==='search'?'':`<a class="find1" href="#/search">${icon('search',20)} بحث</a>`}</div>`;
- if(r)$('#bk').onclick=()=>{if(trail>0){trail-=2;history.back()}else location.hash='#/'+(p.length>1?parent(p):'')};trail++;
+ bar.innerHTML=`<div>${r?`<button class="ib" id="bk" aria-label="رجوع">${icon('back')}</button>`:''}<h2>${TITLES[r]||TITLES['']}</h2>${r?'':`<button class="ib" id="pal" aria-label="لون التطبيق">${icon('palette')}</button>`}${r==='search'?'':`<a class="find1" href="#/search">${icon('search',20)} بحث</a>`}</div>`;
+ if(!r)$('#pal').onclick=pick;if(r)$('#bk').onclick=()=>{if(trail>0){trail-=2;history.back()}else location.hash='#/'+(p.length>1?parent(p):'')};trail++;
  const box=document.createElement('div');box.id='view';const t=setTimeout(()=>{if(my===ver){$('#view').innerHTML='<div class="load">جارٍ التحميل…</div>'}},180);
  const host=$('#view');try{host.style.animation='none';host.replaceChildren();void host.offsetWidth;host.style.animation='';await fn(host,p.slice(1),new URLSearchParams(qs||''));clearTimeout(t)}
  catch(e){clearTimeout(t);if(my!==ver)return;console.error(e);host.innerHTML=fail();$('[data-again]',host).onclick=route}
@@ -23,7 +23,7 @@ addEventListener('hashchange',route);
 /* ---------- الرئيسية ---------- */
 const DAY=['20:114','2:152','2:186','3:139','13:28','14:7','39:53','65:3','94:5','2:286','16:97','49:13','3:103','25:63'];
 async function home(v){const day=Math.floor(Date.now()/864e5);
- v.innerHTML=`<div class="stack"><section class="hero"><i class="lg">${logo()}</i><div><h1>واحة العلوم الإسلامية</h1><p>القرآن والحديث والعقيدة في مكان واحد</p></div></section>
+ v.innerHTML=`<div class="stack"><section class="hero"><div><h1>واحة العلوم الإسلامية</h1><p>القرآن والحديث والعقيدة في مكان واحد</p></div>${oasis()}</section>
  <form class="ask" id="hf"><input class="field" id="g-find" type="search" placeholder="عمّ تبحث؟" aria-label="بحث شامل" autocomplete="off"><button class="send" aria-label="بحث">${icon('up',22)}</button></form>
  <div class="scroll hints">${['إن مع العسر يسرا','إنما الأعمال بالنيات','آية الكرسي','بني الإسلام على خمس','فتح الباري'].map(x=>`<a class="chip" href="#/search?q=${encodeURIComponent(x)}">${x}</a>`).join('')}</div>
  <nav class="paths" aria-label="المسارات">${[['quran','book','القرآن وعلومه','قراءة وتفسير وتجويد واستماع'],['hadith','hadith','الحديث وعلومه','الكتب الستة والرواة والشروح'],['aqida','creed','العقيدة','الطحاوية وكتب العقيدة'],['tawhid','tawhid','التوحيد','كتاب التوحيد بأبوابه'],['matn','text','المتون','ألفية ابن مالك والأربعون النووية'],['matn/hadith','cap','مصطلح الحديث','متون وشروح ومراجعة']].map(([h,i,t,s])=>`<a class="card path" href="#/${h}">${star('bgi')}<span class="ico">${icon(i,27)}</span><b>${t}</b><small>${s}</small></a>`).join('')}</nav>
@@ -56,7 +56,7 @@ async function search(v,p,qs){const kind=p[0]||'all',q=(qs.get('q')||'').trim(),
  Promise.all(jobs).then(()=>{if(out.isConnected&&!out.children.length)out.innerHTML='<p class="empty">لا توجد نتيجة. جرّب كلمات أقل أو لفظًا آخر.</p>'})}
 
 /* ---------- المزيد ---------- */
-async function more(v){const n=marks().length;v.innerHTML=`<div class="stack"><div class="lead"><h1>المزيد</h1></div><div class="list">${link('#/saved','mark','محفوظاتي',n?ar(n)+' محفوظ':'ما تحفظه من آيات وأحاديث')}${link('#/library','shelf','المكتبة','٣٬٥٨٣ كتابًا في تسعة أقسام')}${link('#/settings','gear','الإعدادات','المظهر وحجم الخط والصوت')}</div>
+async function more(v){const n=marks().length;v.innerHTML=`<div class="stack"><div class="lead"><h1>المزيد</h1></div><div class="list">${link('#/saved','mark','محفوظاتي',n?ar(n)+' محفوظ':'ما تحفظه من آيات وأحاديث')}${link('#/library','shelf','المكتبة','٣٬٥٨٣ كتابًا في تسعة أقسام')}${link('#/settings','gear','الإعدادات','المظهر واللون وحجم الخط والصوت')}</div>
  <div class="list">${link('#/quran/rules','text','أحكام التجويد','بالألوان والأمثلة')}${link('#/matn','text','المتون','ألفية ابن مالك والبيقونية والأربعون النووية')}${link('#/matn/hadith','cap','مصطلح الحديث','شروح الشيخ طارق عوض الله وبطاقات المراجعة')}</div>
  <div class="list">${link('#/about','info','المصادر والمنهجية','من أين جاءت النصوص والتسجيلات')}<button id="sh"><span class="ico">${icon('share',22)}</span><span class="grow"><b>مشاركة التطبيق</b><small>أرسل الرابط لمن تحب</small></span></button></div></div>`;$('#sh').onclick=shareApp}
 const shareApp=()=>share('واحة العلوم الإسلامية','واحة العلوم الإسلامية: القرآن بتفسيره وتلاوته، والكتب الستة مسموعة، والعقيدة، في تطبيق واحد مجاني.','#/');
@@ -69,9 +69,10 @@ async function saved(v){const l=marks(),n=Object.entries(get('notes',{}));await 
  $$('[data-d]',v).forEach(b=>b.onclick=()=>{put('marks',marks().filter(m=>m.id!==b.dataset.d));saved(v)});
  $('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'wahat-al-ulum',marks:marks(),notes:get('notes',{})},null,1)],{type:'application/json'}));a.download='wahat-al-ulum.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)};
  $('#im').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(j.app!=='wahat-al-ulum'||!Array.isArray(j.marks))throw 0;const m=marks(),ids=new Set(m.map(x=>x.id));put('marks',[...m,...j.marks.filter(x=>x&&typeof x.id==='string'&&!ids.has(x.id))]);const nn={};for(const[k,t]of Object.entries(j.notes||{}))if(typeof t==='string')nn[k]=t;put('notes',{...nn,...get('notes',{})});saved(v);toast('أُضيفت المحفوظات')}catch{toast('هذا الملف ليس نسخة محفوظات صحيحة')}}}
-export function look(){const m=get('look','light'),d=m==='dark'||m==='system'&&matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.dataset.look=d?'dark':'light';document.documentElement.toggleAttribute('data-still',!motion());$('meta[name=theme-color]').content=d?'#000000':'#f2f2f7'}
+export function look(){const m=get('look','light'),d=m==='dark'||m==='system'&&matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.dataset.look=d?'dark':'light';document.documentElement.toggleAttribute('data-still',!motion());applyTheme(theme())}
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',look);
 async function settings(v){const m=get('look','light');v.innerHTML=`<div class="stack"><div class="lead"><h1>الإعدادات</h1></div><h2 class="small dim">المظهر</h2><div class="seg" role="group">${[['light','فاتح'],['dark','داكن'],['system','النظام']].map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===m}">${t}</button>`).join('')}</div>
+ <h2 class="small dim">لون التطبيق</h2><div class="card">${swatches()}</div>
  <div class="list"><div><span class="grow"><b id="ml">الحركة</b><small>أوقفها لتوفير البطارية</small></span><button class="switch" role="switch" id="mo-sw" aria-labelledby="ml" aria-checked="${get('motion',true)}"></button></div><div><span class="grow"><b id="gl">بوابة الافتتاح</b><small>تظهر مرة عند فتح التطبيق</small></span><button class="switch" role="switch" id="ga-sw" aria-labelledby="gl" aria-checked="${get('gate',true)}"></button></div></div>
  <h2 class="small dim">حجم نص القراءة</h2><div class="card gap"><p class="verse" style="font-size:calc(1.55rem*var(--read))">وَقُل رَّبِّ زِدْنِى عِلْمًا</p><div class="row"><button class="chip" data-z="-1">أصغر</button><button class="chip" data-z="1">أكبر</button></div></div>
  <h2 class="small dim">صوت القراءة الآلية</h2><div class="card gap" id="vc"><p class="dim small">«كريم» صوت طبيعي يُنزَّل مرة واحدة (نحو ٤٥ ميجابايت) ثم يقرأ من جهازك. تلاوة القرآن وقراءة الحديث والشروح تسجيلات بشرية لا تتأثر بهذا الخيار.</p><div class="row"><button class="chip" id="tv">تجربة الصوت</button></div></div>

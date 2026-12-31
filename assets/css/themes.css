@@ -1,0 +1,701 @@
+/* مستخرج من القسم 5 في CLAYMORPHISM-DESIGN-SYSTEM.md. --tint هو --accent في الملف؛ التطبيق يستعمل --accent للنص فجعلناه --accentdeep. */
+/* زمردي | emerald */
+:root, :root[data-theme="emerald"] {
+  --bg: #e7eeea;
+  --surface: #f4f7f4;
+  --panel: #f6f8f5;
+  --ink: #233830;
+  --muted: #546960;
+  --tint: #216c58;
+  --accentdeep: #104d40;
+  --accentsoft: #c4e4d7;
+  --accentmid: #79bda5;
+  --hero1: #1e5c4d;
+  --hero2: #327c68;
+  --hero3: #48907a;
+  --heroInk: #f8fcf8;
+  --heroMuted: #e3f0e9;
+  --card1: #d6e9df;
+  --card2: #e8dfca;
+  --card3: #efd8c6;
+  --card4: #d8e6eb;
+  --secondary: #b18e59;
+  --secondaryDark: #694b1c;
+  --warning: #dfa37c;
+  --warningDark: #85492e;
+  --cool: #9ebcca;
+  --coolDark: #375c69;
+  --divider: #cddbd3;
+  --project1: #e9f1ec;
+  --project2: #e9eeef;
+  --track: #d3dfd8;
+  --segment: #e0e8e1;
+  --art1: #d9eee4;
+  --art2: #f3e0c3;
+  --art3: #bad5d1;
+  --artFace1: #7cb3a1;
+  --artFace2: #c2a370;
+  --artFace3: #709c93;
+  --shadow: 9px 11px 23px #829b8b35,-8px -8px 23px #ffffffd5;
+  --clay: 8px 11px 22px #52736335,inset 4px 5px 9px #ffffff91,inset -5px -6px 11px #234e3a21;
+}
+
+/* كحلي | navy */
+:root[data-theme="navy"] {
+  --bg: #e6ebf0;
+  --surface: #f3f6fa;
+  --panel: #f7f9fc;
+  --ink: #28384d;
+  --muted: #53667e;
+  --tint: #315f95;
+  --accentdeep: #24466f;
+  --accentsoft: #d0ddeb;
+  --accentmid: #8eaccb;
+  --hero1: #253b5c;
+  --hero2: #38567d;
+  --hero3: #466c98;
+  --heroInk: #f7fbff;
+  --heroMuted: #e0eaf7;
+  --card1: #cedded;
+  --card2: #d6e3df;
+  --card3: #eadbbf;
+  --card4: #dce5ed;
+  --secondary: #93b9a8;
+  --secondaryDark: #315f51;
+  --warning: #d7ad69;
+  --warningDark: #79571e;
+  --cool: #a5bed2;
+  --coolDark: #375f86;
+  --divider: #d4deea;
+  --project1: #e7edf4;
+  --project2: #e6efee;
+  --track: #d0dbe7;
+  --segment: #e1e8f0;
+  --art1: #e0e9f8;
+  --art2: #e8cda6;
+  --art3: #c3d9d3;
+  --artFace1: #92afd1;
+  --artFace2: #c09c63;
+  --artFace3: #7eaa99;
+  --shadow: 9px 11px 23px #758ca63a,-8px -8px 23px #ffffffcf;
+  --clay: 8px 11px 22px #4c6f9d31,inset 4px 5px 9px #ffffff94,inset -5px -6px 11px #344e7d24;
+}
+
+/* نحاسي | copper */
+:root[data-theme="copper"] {
+  --bg: #f1e8df;
+  --surface: #f9f3eb;
+  --panel: #fcf7f1;
+  --ink: #43362f;
+  --muted: #756254;
+  --tint: #a4573e;
+  --accentdeep: #773e2b;
+  --accentsoft: #f0d3c0;
+  --accentmid: #d89e84;
+  --hero1: #8e4f39;
+  --hero2: #a8654c;
+  --hero3: #b57d63;
+  --heroInk: #fffaf5;
+  --heroMuted: #f8ebdf;
+  --card1: #f0d5c5;
+  --card2: #e4dfcb;
+  --card3: #e5d9c4;
+  --card4: #d6e3df;
+  --secondary: #a4ab83;
+  --secondaryDark: #586543;
+  --warning: #d89e79;
+  --warningDark: #87482e;
+  --cool: #8caaa7;
+  --coolDark: #365f61;
+  --divider: #dfd1c4;
+  --project1: #f4e9df;
+  --project2: #edf0e5;
+  --track: #e2d4c8;
+  --segment: #eee2d7;
+  --art1: #f5ddc9;
+  --art2: #f6e8ca;
+  --art3: #d4e1d9;
+  --artFace1: #cb9a81;
+  --artFace2: #b9a478;
+  --artFace3: #9ebbb1;
+  --shadow: 9px 11px 23px #b99a8140,-8px -8px 23px #ffffffcf;
+  --clay: 8px 11px 22px #91664c35,inset 4px 5px 9px #ffffff94,inset -5px -6px 11px #8a53362b;
+}
+
+/* عاجي أصلي | ivory */
+:root[data-theme="ivory"] {
+  --bg: #eceae5;
+  --surface: #fbfaf6;
+  --panel: #fffefa;
+  --ink: #353a39;
+  --muted: #626762;
+  --tint: #606c68;
+  --accentdeep: #424b47;
+  --accentsoft: #e5e8e2;
+  --accentmid: #a4b4ab;
+  --hero1: #fdfdfa;
+  --hero2: #f3f0e6;
+  --hero3: #e8e4d9;
+  --heroInk: #303b37;
+  --heroMuted: #58635f;
+  --card1: #fffdf8;
+  --card2: #f2efe6;
+  --card3: #f6eee7;
+  --card4: #eff2ee;
+  --secondary: #b7a98a;
+  --secondaryDark: #60543a;
+  --warning: #d0af93;
+  --warningDark: #79513e;
+  --cool: #acbfbb;
+  --coolDark: #44635a;
+  --divider: #dcded6;
+  --project1: #f7f5ef;
+  --project2: #f2f4ef;
+  --track: #e3e3db;
+  --segment: #eeeee7;
+  --art1: #f7f8f1;
+  --art2: #e8d9be;
+  --art3: #dce9e2;
+  --artFace1: #a8ada3;
+  --artFace2: #c1ac87;
+  --artFace3: #92aba0;
+  --shadow: 9px 11px 23px #938d773a,-8px -8px 22px #fff;
+  --clay: 8px 12px 23px #938d7734,inset 4px 5px 9px #fff,inset -5px -5px 12px #c8c1b22e;
+}
+
+/* بيج رملي أصلي | beige */
+:root[data-theme="beige"] {
+  --bg: #eee4d5;
+  --surface: #f9f3e8;
+  --panel: #fcf7ee;
+  --ink: #463d2f;
+  --muted: #746554;
+  --tint: #927347;
+  --accentdeep: #634b2d;
+  --accentsoft: #e8d7b7;
+  --accentmid: #c9aa78;
+  --hero1: #ead6b0;
+  --hero2: #d5b78c;
+  --hero3: #c9a574;
+  --heroInk: #3c2f20;
+  --heroMuted: #55412e;
+  --card1: #eddcc1;
+  --card2: #e1d6bc;
+  --card3: #f0d5c1;
+  --card4: #e1e5dc;
+  --secondary: #b2b793;
+  --secondaryDark: #555d3a;
+  --warning: #d8a37e;
+  --warningDark: #81482f;
+  --cool: #a5bcb2;
+  --coolDark: #48685d;
+  --divider: #ddd1be;
+  --project1: #f5ecda;
+  --project2: #eef0e7;
+  --track: #e2d5bf;
+  --segment: #eddfcb;
+  --art1: #faebcc;
+  --art2: #f4dbb4;
+  --art3: #d6e2d9;
+  --artFace1: #baa16e;
+  --artFace2: #c6a375;
+  --artFace3: #97ad9e;
+  --shadow: 9px 11px 23px #9d81603a,-8px -8px 22px #fffcf5;
+  --clay: 8px 12px 23px #9d816032,inset 4px 5px 9px #fff9,inset -5px -5px 12px #ad8f6228;
+}
+
+/* أصفر فاقع | yellow */
+:root[data-theme="yellow"] {
+  --bg: #f3f0dc;
+  --surface: #fffdf0;
+  --panel: #fffefa;
+  --ink: #39331e;
+  --muted: #6f633e;
+  --tint: #b88800;
+  --accentdeep: #765600;
+  --accentsoft: #ffe77d;
+  --accentmid: #efca22;
+  --hero1: #fff064;
+  --hero2: #ffdf00;
+  --hero3: #ffd200;
+  --heroInk: #3b3000;
+  --heroMuted: #514200;
+  --card1: #ffeb77;
+  --card2: #f5e3a6;
+  --card3: #f4d3b3;
+  --card4: #e6e9dd;
+  --secondary: #a3b889;
+  --secondaryDark: #4d623b;
+  --warning: #e5a67b;
+  --warningDark: #80462c;
+  --cool: #9bbfb8;
+  --coolDark: #366761;
+  --divider: #e5dfb6;
+  --project1: #fff2ba;
+  --project2: #edf1df;
+  --track: #ede4b8;
+  --segment: #f6edba;
+  --art1: #fff8d4;
+  --art2: #f3d6a1;
+  --art3: #dbece0;
+  --artFace1: #c7aa42;
+  --artFace2: #ceaa62;
+  --artFace3: #9fbfa6;
+  --shadow: 9px 11px 23px #a1913038,-8px -8px 22px #fffff3;
+  --clay: 8px 12px 23px #aa952c33,inset 4px 5px 9px #fff9,inset -5px -5px 12px #9c771f26;
+}
+
+/* تركواز | turquoise */
+:root[data-theme="turquoise"] {
+  --bg: #e4f1f0;
+  --surface: #f4fbfa;
+  --panel: #fbfefd;
+  --ink: #173e42;
+  --muted: #4a6b6f;
+  --tint: #078e96;
+  --accentdeep: #075a64;
+  --accentsoft: #bdebe8;
+  --accentmid: #63cdcc;
+  --hero1: #49d3cf;
+  --hero2: #23c6c4;
+  --hero3: #12b6b7;
+  --heroInk: #073e43;
+  --heroMuted: #164f53;
+  --card1: #c5efed;
+  --card2: #e4e9cc;
+  --card3: #f3d5c4;
+  --card4: #d6e9f5;
+  --secondary: #a8be8a;
+  --secondaryDark: #4e663b;
+  --warning: #e6ad90;
+  --warningDark: #84472e;
+  --cool: #91b9d6;
+  --coolDark: #366382;
+  --divider: #cbdedb;
+  --project1: #e6f4f3;
+  --project2: #eaf1f8;
+  --track: #cde6e2;
+  --segment: #dceeea;
+  --art1: #f1fbf6;
+  --art2: #f7dfb9;
+  --art3: #bceae8;
+  --artFace1: #86c9bd;
+  --artFace2: #c9ac73;
+  --artFace3: #64b9b9;
+  --shadow: 9px 11px 23px #7ba8a23d,-8px -8px 22px #fff;
+  --clay: 8px 12px 23px #3c95933d,inset 4px 5px 9px #fff9,inset -5px -5px 12px #166f7228;
+}
+
+/* أخضر سعودي | saudi */
+:root[data-theme="saudi"] {
+  --bg: #e8f0e8;
+  --surface: #f4f8f4;
+  --panel: #fcfefb;
+  --ink: #1c3927;
+  --muted: #506753;
+  --tint: #006c35;
+  --accentdeep: #004a25;
+  --accentsoft: #cae7cb;
+  --accentmid: #72bc82;
+  --hero1: #004d29;
+  --hero2: #006c35;
+  --hero3: #168747;
+  --heroInk: #f9fff8;
+  --heroMuted: #dcf4df;
+  --card1: #d1eacf;
+  --card2: #e9e3c9;
+  --card3: #f1d9c9;
+  --card4: #dce9e5;
+  --secondary: #a7bc8d;
+  --secondaryDark: #4c6338;
+  --warning: #e0a787;
+  --warningDark: #84452e;
+  --cool: #a3c4b8;
+  --coolDark: #466b5a;
+  --divider: #cddfcc;
+  --project1: #e9f3e8;
+  --project2: #eff2ea;
+  --track: #d3e3cf;
+  --segment: #e0ecdf;
+  --art1: #e5f6e3;
+  --art2: #f1e3c2;
+  --art3: #c9e6d2;
+  --artFace1: #8cc698;
+  --artFace2: #c3ae7a;
+  --artFace3: #7cba92;
+  --shadow: 9px 11px 23px #78967c35,-8px -8px 22px #fff;
+  --clay: 8px 12px 23px #467d4a32,inset 4px 5px 9px #fff9,inset -5px -5px 12px #2c733524;
+}
+
+/* عاجي فاتح جداً | ivory-light */
+:root[data-theme="ivory-light"] {
+  --bg: #f3f1e9;
+  --surface: #fffdf8;
+  --panel: #fffefa;
+  --ink: #30372f;
+  --muted: #5b6055;
+  --tint: #737d70;
+  --accentdeep: #414a3c;
+  --accentsoft: #e7ebe0;
+  --accentmid: #a4b49d;
+  --hero1: #ffffff;
+  --hero2: #fdfbf3;
+  --hero3: #f5f0e2;
+  --heroInk: #28332c;
+  --heroMuted: #555f53;
+  --card1: #fffdf9;
+  --card2: #f8f4e9;
+  --card3: #f5eee7;
+  --card4: #f0f5ed;
+  --secondary: #b9ab87;
+  --secondaryDark: #615838;
+  --warning: #d0b098;
+  --warningDark: #79513d;
+  --cool: #b1c4b6;
+  --coolDark: #3f6353;
+  --divider: #e5e4db;
+  --project1: #faf8ee;
+  --project2: #f4f7ee;
+  --track: #e6e5dc;
+  --segment: #f0f0e6;
+  --art1: #fffffb;
+  --art2: #f4e6c9;
+  --art3: #e4f0e4;
+  --artFace1: #b9bcb1;
+  --artFace2: #c7ad80;
+  --artFace3: #a0bcab;
+  --shadow: 9px 11px 23px #8c8b7736, -8px -8px 22px #ffffffc9;
+  --clay: 8px 12px 23px #8c8b7738, inset 4px 5px 9px #ffffff8f, inset -5px -6px 11px #8c8b7724;
+}
+
+/* أبيض حليبي | milk-white */
+:root[data-theme="milk-white"] {
+  --bg: #f3f5f6;
+  --surface: #ffffff;
+  --panel: #ffffff;
+  --ink: #28323a;
+  --muted: #53616a;
+  --tint: #64778a;
+  --accentdeep: #3e5060;
+  --accentsoft: #e6edf2;
+  --accentmid: #a6b9c8;
+  --hero1: #ffffff;
+  --hero2: #ffffff;
+  --hero3: #f7f9fa;
+  --heroInk: #25323c;
+  --heroMuted: #52616c;
+  --card1: #ffffff;
+  --card2: #f7f9fa;
+  --card3: #f5f7f8;
+  --card4: #f8fafb;
+  --secondary: #aab7bb;
+  --secondaryDark: #465960;
+  --warning: #d3b4ae;
+  --warningDark: #774c43;
+  --cool: #a3bfcf;
+  --coolDark: #3d6073;
+  --divider: #e1e6e9;
+  --project1: #fafbfc;
+  --project2: #f6f9fa;
+  --track: #e0e6eb;
+  --segment: #edf2f5;
+  --art1: #ffffff;
+  --art2: #f7f8f8;
+  --art3: #e8f0f4;
+  --artFace1: #b8c3cb;
+  --artFace2: #b8c3c5;
+  --artFace3: #a1bcc8;
+  --shadow: 9px 11px 23px #8c9ca736, -8px -8px 22px #ffffffc9;
+  --clay: 8px 12px 23px #8c9ca738, inset 4px 5px 9px #ffffff8f, inset -5px -6px 11px #8c9ca724;
+}
+
+/* بيج فاتح كريمي | beige-light */
+:root[data-theme="beige-light"] {
+  --bg: #f3eadb;
+  --surface: #fffaf1;
+  --panel: #fffcf6;
+  --ink: #44382c;
+  --muted: #685744;
+  --tint: #a38a62;
+  --accentdeep: #644b30;
+  --accentsoft: #f0dfc3;
+  --accentmid: #cfb48d;
+  --hero1: #fff3de;
+  --hero2: #f4e3c7;
+  --hero3: #e7d1ad;
+  --heroInk: #3f3224;
+  --heroMuted: #624f39;
+  --card1: #f8e9cd;
+  --card2: #eee5d2;
+  --card3: #f8dfce;
+  --card4: #e7ede1;
+  --secondary: #b1b795;
+  --secondaryDark: #52603d;
+  --warning: #d7a88d;
+  --warningDark: #7b4930;
+  --cool: #a8bfb2;
+  --coolDark: #466358;
+  --divider: #e7dac4;
+  --project1: #f8eee0;
+  --project2: #f1f2e9;
+  --track: #e6d9c1;
+  --segment: #f1e7d5;
+  --art1: #faf0da;
+  --art2: #edcca0;
+  --art3: #e2e9d9;
+  --artFace1: #bca77e;
+  --artFace2: #c8a274;
+  --artFace3: #9bb6a4;
+  --shadow: 9px 11px 23px #ab8d6936, -8px -8px 22px #ffffffc9;
+  --clay: 8px 12px 23px #ab8d6938, inset 4px 5px 9px #ffffff8f, inset -5px -6px 11px #ab8d6924;
+}
+
+/* بيج حجري / Greige | greige */
+:root[data-theme="greige"] {
+  --bg: #edeae4;
+  --surface: #f7f5f1;
+  --panel: #faf9f6;
+  --ink: #383630;
+  --muted: #635e55;
+  --tint: #837b6c;
+  --accentdeep: #514a40;
+  --accentsoft: #e1dbd0;
+  --accentmid: #b0a28f;
+  --hero1: #e6dfd3;
+  --hero2: #d8cec0;
+  --hero3: #c8bbab;
+  --heroInk: #39332b;
+  --heroMuted: #52483e;
+  --card1: #e5ded2;
+  --card2: #e0e2d9;
+  --card3: #e9d8ce;
+  --card4: #dce4e5;
+  --secondary: #aab39d;
+  --secondaryDark: #4b5b45;
+  --warning: #d2a696;
+  --warningDark: #784d3d;
+  --cool: #a1b7bb;
+  --coolDark: #435e63;
+  --divider: #dcd5ca;
+  --project1: #f1ede6;
+  --project2: #ebefeb;
+  --track: #ded7cd;
+  --segment: #e9e4da;
+  --art1: #f2eee7;
+  --art2: #e2d0b2;
+  --art3: #d6e2db;
+  --artFace1: #b4a695;
+  --artFace2: #bc9e74;
+  --artFace3: #95b2a5;
+  --shadow: 9px 11px 23px #8e817536, -8px -8px 22px #ffffffc9;
+  --clay: 8px 12px 23px #8e817538, inset 4px 5px 9px #ffffff8f, inset -5px -6px 11px #8e817524;
+}
+
+/* أزرق بترولي | petrol */
+:root[data-theme="petrol"] {
+  --bg: #e3edef;
+  --surface: #f3f8f9;
+  --panel: #fbfdfd;
+  --ink: #1c3b44;
+  --muted: #4d6671;
+  --tint: #176476;
+  --accentdeep: #124655;
+  --accentsoft: #c5e2e7;
+  --accentmid: #7dbac8;
+  --hero1: #153f4e;
+  --hero2: #225e6f;
+  --hero3: #2d6f7e;
+  --heroInk: #f4ffff;
+  --heroMuted: #dbedf2;
+  --card1: #c9e4e9;
+  --card2: #e1e9d6;
+  --card3: #eedac8;
+  --card4: #d8e5ef;
+  --secondary: #9bb88e;
+  --secondaryDark: #4d6743;
+  --warning: #dfa58a;
+  --warningDark: #83462e;
+  --cool: #9bbcd2;
+  --coolDark: #3d647f;
+  --divider: #c9dce0;
+  --project1: #e7f2f3;
+  --project2: #e9f0f6;
+  --track: #cedfe2;
+  --segment: #dfedf0;
+  --art1: #d9f0f1;
+  --art2: #f3ddbe;
+  --art3: #c9e6e8;
+  --artFace1: #83bac5;
+  --artFace2: #c3a273;
+  --artFace3: #81b9bf;
+  --shadow: 9px 11px 23px #6998a336, -8px -8px 22px #ffffffc9;
+  --clay: 8px 12px 23px #6998a338, inset 4px 5px 9px #ffffff8f, inset -5px -6px 11px #6998a324;
+}
+
+/* أزرق ملكي | royal-blue */
+:root[data-theme="royal-blue"] {
+  --bg: #e7edf9;
+  --surface: #f6f8fe;
+  --panel: #fcfdff;
+  --ink: #25344c;
+  --muted: #52647e;
+  --tint: #315dcc;
+  --accentdeep: #1e4395;
+  --accentsoft: #cfddfc;
+  --accentmid: #88a7e9;
+  --hero1: #24429e;
+  --hero2: #315dcc;
+  --hero3: #3f60d0;
+  --heroInk: #ffffff;
+  --heroMuted: #e4edff;
+  --card1: #d6e3fc;
+  --card2: #daeadd;
+  --card3: #efdfc5;
+  --card4: #dce7f8;
+  --secondary: #9bc5a4;
+  --secondaryDark: #426b49;
+  --warning: #dfaa75;
+  --warningDark: #815022;
+  --cool: #a0bae5;
+  --coolDark: #3d6290;
+  --divider: #d5e0f4;
+  --project1: #e8effc;
+  --project2: #eaf2ec;
+  --track: #d5e0ef;
+  --segment: #e4ebf8;
+  --art1: #e8efff;
+  --art2: #f5dfb7;
+  --art3: #d4ebe3;
+  --artFace1: #8fabe3;
+  --artFace2: #ccac78;
+  --artFace3: #90bcaa;
+  --shadow: 9px 11px 23px #7793c636, -8px -8px 22px #ffffffc9;
+  --clay: 8px 12px 23px #7793c638, inset 4px 5px 9px #ffffff8f, inset -5px -6px 11px #7793c624;
+}
+
+/* عنابي | burgundy */
+:root[data-theme="burgundy"] {
+  --bg: #f0e7e9;
+  --surface: #faf5f6;
+  --panel: #fefafb;
+  --ink: #432d36;
+  --muted: #735b65;
+  --tint: #913b56;
+  --accentdeep: #6d243c;
+  --accentsoft: #efd4dd;
+  --accentmid: #cc92a5;
+  --hero1: #68263c;
+  --hero2: #863951;
+  --hero3: #a24d66;
+  --heroInk: #fff8fa;
+  --heroMuted: #f5e6ec;
+  --card1: #efd6df;
+  --card2: #eee1ca;
+  --card3: #f0d4c9;
+  --card4: #dce7e7;
+  --secondary: #b0bf9f;
+  --secondaryDark: #526543;
+  --warning: #e2a49a;
+  --warningDark: #864a40;
+  --cool: #91b6bd;
+  --coolDark: #3c666e;
+  --divider: #e3d1d8;
+  --project1: #f4e9ed;
+  --project2: #eef3ed;
+  --track: #e8d9df;
+  --segment: #eee1e7;
+  --art1: #f7dfe7;
+  --art2: #f7e7ca;
+  --art3: #d8ebea;
+  --artFace1: #cf96aa;
+  --artFace2: #bdab80;
+  --artFace3: #9ebcb9;
+  --shadow: 9px 11px 23px #a1788536, -8px -8px 22px #ffffffc9;
+  --clay: 8px 12px 23px #a1788538, inset 4px 5px 9px #ffffff8f, inset -5px -6px 11px #a1788524;
+}
+
+/* زيتوني | olive */
+:root[data-theme="olive"] {
+  --bg: #eaede2;
+  --surface: #f8f9ef;
+  --panel: #fcfdf6;
+  --ink: #343d29;
+  --muted: #5d6750;
+  --tint: #687b37;
+  --accentdeep: #485922;
+  --accentsoft: #dce7bf;
+  --accentmid: #b1c27a;
+  --hero1: #46572b;
+  --hero2: #606f38;
+  --hero3: #606e38;
+  --heroInk: #fffff5;
+  --heroMuted: #edf1d9;
+  --card1: #e3ebca;
+  --card2: #eadfc5;
+  --card3: #efd5be;
+  --card4: #d9e5d8;
+  --secondary: #c1b47a;
+  --secondaryDark: #665b2c;
+  --warning: #daa17b;
+  --warningDark: #754827;
+  --cool: #9dbbac;
+  --coolDark: #466b59;
+  --divider: #dbe0cb;
+  --project1: #f0f3e5;
+  --project2: #edf1e7;
+  --track: #dce3c9;
+  --segment: #e7ecd8;
+  --art1: #ecf3d6;
+  --art2: #f4dfbe;
+  --art3: #d5e7d1;
+  --artFace1: #b2c18b;
+  --artFace2: #c0a574;
+  --artFace3: #96b99e;
+  --shadow: 9px 11px 23px #8c9b7036, -8px -8px 22px #ffffffc9;
+  --clay: 8px 12px 23px #8c9b7038, inset 4px 5px 9px #ffffff8f, inset -5px -6px 11px #8c9b7024;
+}
+
+/* وردي مطفأ | dusty-rose */
+:root[data-theme="dusty-rose"] {
+  --bg: #f2e9eb;
+  --surface: #fbf5f6;
+  --panel: #fffafb;
+  --ink: #4b3941;
+  --muted: #735f69;
+  --tint: #af7188;
+  --accentdeep: #784055;
+  --accentsoft: #efd6df;
+  --accentmid: #d3a1b1;
+  --hero1: #8c5268;
+  --hero2: #8d5c6e;
+  --hero3: #8c606e;
+  --heroInk: #fff8fa;
+  --heroMuted: #ffedf4;
+  --card1: #efdce4;
+  --card2: #eee4d0;
+  --card3: #f5dcce;
+  --card4: #dee9e6;
+  --secondary: #b6be9d;
+  --secondaryDark: #536044;
+  --warning: #e7b19c;
+  --warningDark: #844e3f;
+  --cool: #9cbeaF;
+  --coolDark: #436e60;
+  --divider: #e5d7da;
+  --project1: #f6eaf0;
+  --project2: #eff4ee;
+  --track: #e9dde1;
+  --segment: #f1e4eb;
+  --art1: #f6dce7;
+  --art2: #f7e9cb;
+  --art3: #dceee5;
+  --artFace1: #d3a1b1;
+  --artFace2: #c4ad80;
+  --artFace3: #a0bfae;
+  --shadow: 9px 11px 23px #b68d9a36, -8px -8px 22px #ffffffc9;
+  --clay: 8px 12px 23px #b68d9a38, inset 4px 5px 9px #ffffff8f, inset -5px -6px 11px #b68d9a24;
+}
+
+:root[data-theme="emerald"] { --hero3: #316e5a; --hero2: #2c6e5c; --heroMuted: #f4faf7; }
+:root[data-theme="copper"] { --hero3: #94543f; --hero2: #93533f; --heroMuted: #fff6f1; }
+:root[data-theme="saudi"] { --hero3: #08753d; --heroMuted: #f6fff7; }

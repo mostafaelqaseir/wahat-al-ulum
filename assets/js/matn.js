@@ -1,5 +1,5 @@
 /* المتون: ألفية ابن مالك ومتون المصطلح والأربعون النووية، نصًا وصوتًا، مع بطاقات المراجعة */
-import {$,$$,esc,ar,norm,icon,get,put,data,marked,toggleMark,link,external,speaker,player,toast,count} from './core.js';
+import {$,$$,esc,ar,norm,icon,get,put,data,marked,toggleMark,link,external,speaker,player,toast,count,SITE} from './core.js';
 const IA='https://archive.org/download/',enc=n=>n.split('/').map(encodeURIComponent).join('/');
 const B={
  malik:{t:'ألفية ابن مالك',by:'محمد بن مالك · ت ٦٧٢هـ',s:'النحو والصرف · ١٠٠٢ بيت في ٨٢ بابًا',ic:'text',verse:1,item:'Alfiyat_ibn-Malik',reader:'سليمان العيوني',les:['malik'],src:'النص المشكول قورن بيتًا بيتًا بنسخة OpenITI، وصُحح منه ٢٢ بيتًا سقطت منها كلمة أو تصحفت.'},
@@ -58,7 +58,7 @@ async function chapter(v,k,n){const b=B[k],c=await data(`matn/${k}.json`),x=c[n]
  if(r)r.onclick=()=>speaker(r,x[0]+'. '+x[1].join(' '));
  if(h)h.onclick=()=>{const on=h.getAttribute('aria-pressed')!=='true';h.setAttribute('aria-pressed',on);mb.classList.toggle('hide',on);$('#hh').hidden=!on;$$('li',mb).forEach(l=>l.classList.remove('on'))};
  $('[data-m]',v).onclick=e=>e.currentTarget.setAttribute('aria-pressed',toggleMark({id,type:'المتون',title:one?b.t:b.t+' · '+x[0],text:b.verse?x[2][0].join(' … '):x[1][0].slice(0,110),href:`#/matn/${k}${one?'':'/'+n}`}));
- mb.onclick=e=>{const s=e.target.closest('[data-v]');if(s){const[a,z]=x[2][+s.dataset.v];return ShareCard.open({kind:'hadith',kicker:b.t,text:a+' … '+z,ref:`${one?'':x[0]+' · '}البيت ${ar(x[1]+ +s.dataset.v)}`,app:'واحة العلوم الإسلامية',mark:'palm',link:location.href})}if(mb.classList.contains('hide'))e.target.closest('li')?.classList.toggle('on')}}
+ mb.onclick=e=>{const s=e.target.closest('[data-v]');if(s){const[a,z]=x[2][+s.dataset.v];return ShareCard.open({kind:'hadith',kicker:b.t,text:a+' … '+z,ref:`${one?'':x[0]+' · '}البيت ${ar(x[1]+ +s.dataset.v)}`,app:'واحة العلوم الإسلامية',mark:'palm',link:SITE+location.hash})}if(mb.classList.contains('hide'))e.target.closest('li')?.classList.toggle('on')}}
 export async function matnHits(q,max=40){const n=norm(q),o=[];if(n.length<3)return o;for(const k in B)o.push(...hits(k,await data(`matn/${k}.json`),n,max));(await data('matn/nawawi.json')).forEach(h=>{if(norm(h[1]+' '+h[2]).includes(n))o.push(['#/matn/nawawi/'+h[0],'الأربعون النووية · '+h[1],h[2]])});return o}
 
 /* ---------- الأربعون النووية ---------- */
@@ -76,7 +76,7 @@ async function hadith(v,n){const l=await data('matn/nawawi.json'),h=l[n-1];if(!h
  <div class="row" style="justify-content:space-between">${n>1?`<a class="btn soft" href="#/matn/nawawi/${n-1}">الحديث السابق</a>`:'<i></i>'}${n<l.length?`<a class="btn soft" href="#/matn/nawawi/${n+1}">الحديث التالي</a>`:''}</div></article>`;
  $('[data-s]',v).onclick=()=>{const t=sharh(l);player.load(t,t.findIndex(x=>x.n===n))};$('[data-r]',v).onclick=e=>speaker(e.currentTarget,h[2].replace(/\((?:رقم|راجع)[^)]*\)/g,''));
  $('[data-m]',v).onclick=e=>e.currentTarget.setAttribute('aria-pressed',toggleMark({id,type:'الأربعون النووية',title:h[1],text:h[2].slice(0,120),href:'#/matn/nawawi/'+n}));
- $('[data-c]',v).onclick=()=>ShareCard.open({kind:'hadith',text:h[2],ref:'الأربعون النووية · '+ar(n),app:'واحة العلوم الإسلامية',mark:'palm',link:location.href})}
+ $('[data-c]',v).onclick=()=>ShareCard.open({kind:'hadith',text:h[2],ref:'الأربعون النووية · '+ar(n),app:'واحة العلوم الإسلامية',mark:'palm',link:SITE+location.hash})}
 
 /* ---------- بطاقات المراجعة: ما لا تعرفه يعود إليك أولًا ---------- */
 async function review(v){const[C,bq]=await Promise.all([data('matn/cards.json'),data('matn/bayquni.json')]);const bait=n=>bq[0][2][n-1];let q=[],cur=0,open=false;

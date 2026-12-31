@@ -1,5 +1,5 @@
 /* الحديث وعلومه: الكتب الستة والرواة والمصطلح والشروح */
-import {$,$$,esc,ar,latin,norm,icon,get,put,data,api,sheet,share,copy,speaker,player,marked,toggleMark,link,segs,external,hl,pager,motion,toast,count} from './core.js';
+import {$,$$,esc,ar,latin,norm,icon,get,put,data,api,sheet,share,copy,speaker,player,marked,toggleMark,link,segs,external,hl,pager,motion,toast,count,SITE} from './core.js';
 let H,N,L,A;const B={};
 export async function load(){if(!H){H=await data('hadith.json');H.books.forEach(b=>B[b.id]=b);A=await data('audio.json').catch(()=>null)}return H}
 /* التسجيلات البشرية: البخاري ملف لكل حديث، وبقية الكتب ملف لكل كتاب */
@@ -40,7 +40,7 @@ export function wire(root,find){root.addEventListener('click',async e=>{const x=
  if(k==='more'){const row=(c,i,a,z)=>`<button data-k="${c}"><span class="ico">${icon(i,22)}</span><span class="grow"><b>${a}</b><small>${z}</small></span></button>`;
   const d=sheet(title(b,n),`<div class="list">${H.explain[b]?.[n]?row('exp','page','الشرح','معنى الحديث وفوائده'):''}${h[2].length?row('chain','people','السند','رواة الحديث بالترتيب ودرجاتهم'):''}${row('share','share','مشاركة كبطاقة','صورة جاهزة للإرسال')}${row('copy','copy','نسخ النص','مع اسم الكتاب والرقم')}${recording(b,+n)?row('robot','ear','قراءة آلية','بصوت طبيعي، وقد يخطئ في التشكيل'):''}</div>`);
   k=await new Promise(r=>{let c='';d.addEventListener('click',q=>{const y=q.target.closest('[data-k]');if(y){c=y.dataset.k;d.close()}});d.addEventListener('close',()=>r(c))})}
- if(k==='say')sayHadith(x,b,h);if(k==='robot')speaker($('[data-c=say]',x.closest('[data-h]')),t);if(k==='copy')copy(t+'\n'+title(b,n));if(k==='share')ShareCard.open({kind:'hadith',text:t,ref:title(b,n),app:'واحة العلوم الإسلامية',mark:'palm',link:location.origin+location.pathname+href});
+ if(k==='say')sayHadith(x,b,h);if(k==='robot')speaker($('[data-c=say]',x.closest('[data-h]')),t);if(k==='copy')copy(t+'\n'+title(b,n));if(k==='share')ShareCard.open({kind:'hadith',text:t,ref:title(b,n),app:'واحة العلوم الإسلامية',mark:'palm',link:SITE+href});
  if(k==='mark')x.setAttribute('aria-pressed',toggleMark({id:'h'+b+':'+n,type:'حديث',title:title(b,n),text:t.slice(0,130),href}));
  if(k==='trip'){await people();journey(h[2],b,n)}
  if(k==='chain'){const d=sheet('سند '+title(b,n),'<div class="load"></div>');await people();$('.stack',d).innerHTML=chain(h[2],b)+WARN;d.addEventListener('click',go=>go.target.closest('a')&&d.close())}
